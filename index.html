@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>मजदूर साथी - हर हाथ को काम</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .hidden { display: none !important; }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(180deg, #1b3b82 0%, #0f2557 100%);
+            color: white;
+            padding: 7px 12px 9px;
+            text-align: center;
+                   position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.15s;
+        }
+        .header-flash {
+            animation: flashAnim 0.25s ease-out;
+        }
+        @keyframes flashAnim {
+            0% { background: #ffffff; color: #1b3b82; }
+            100% { background: linear-gradient(180deg, #1b3b82 0%, #0f2557 100%); }
+        }
+        .lang-btn { display:none; }
+        .bottom-action { border:none; color:#ffffff; cursor:pointer; }
+        #bottomLangBtn { background:#eab308; color:#0f172a; }
+        #bottomHelpBtn { background:#16a34a; }
+        #bottomPayBtn { background:#2563eb; }
+
+        .logo-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        .logo-icon {
+            font-size: 38px;
+        }
+        .app-title {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+        .tagline {
+            font-size: 20px;
+            color: #e2e8f0;
+            margin-top: 8px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Action Buttons Row */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 14px 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .nav-btn {
+            flex: 1;
+            border: none;
+            padding: 12px 6px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            position: relative;
+        }
+        .nav-btn:active { transform: scale(0.96); }
+        .btn-profile { background-color: #f59e0b; }
+        .btn-booking { background-color: #0d7a5f; }
+        .btn-logout { background-color: #dc2626; }
+        .badge {
+            position: absolute;
+            top: -6px;
+            right: -4px;
+            background: #ef4444;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50px;
+            border: 1.5px solid white;
+        }
+
+        /* Container & Cards */
+        .container {
+            padding: 0 15px 25px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            margin-bottom: 15px;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Forms */
+        .form-group { margin-bottom: 14px; }
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 15px;
+            color: #1e293b;
+            background: #fff;
+            outline: none;
+        }
+        .form-control:focus { border-color: #1d4ed8; }
+
+        /* Password Box with Eye Icon */
+        .pass-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .pass-wrapper input {
+            padding-right: 45px;
+        }
+        .eye-btn {
+            position: absolute;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px;
+            color: #475569;
+        }
+
+        .primary-btn {
+            width: 100%;
+            background-color: #1d4ed8;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(29, 78, 216, 0.25);
+        }
+        .primary-btn:active { background-color: #1e40af; }
+
+        /* Role Selector in Auth */
+        .role-grid {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .role-box {
+            flex: 1;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 12px 8px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            background: #f8fafc;
+        }
+        .role-box.active {
+            border-color: #1d4ed8;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+        .auth-tabs {
+            display: flex;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 16px;
+        }
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #64748b;
+        }
+        .auth-tab.active {
+            color: #1d4ed8;
+            border-bottom: 3px solid #1d4ed8;
+        }
+
+        /* Photo Upload Buttons */
+        .photo-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .cam-btn {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .gal-btn {
+            background: #0d9488;
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+
+        /* Worker Profile Card */
+        .worker-card {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            background: #ffffff;
+        }
+        .worker-top {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .worker-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: #e2e8f0;
+            border: 2px solid #1d4ed8;
+            flex-shrink: 0;
+        }
+        .worker-id-badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+        }
+        .worker-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .call-btn {
+            flex: 1;
+            background: #0d7a5f;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            text-align: center;
+        }
+        .book-btn {
+            flex: 1;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+}
+/* Compact Worker ID Card Design */
+.worker-id-card {
+  width: 100%;
+  max-width: 360px;
+  margin: 6px auto;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+}
+.card-header-blue {
+  background: linear-gradient(135deg, #1e40af, #1d4ed8);
+  color: #ffffff;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.header-logo { font-size: 24px; }
+.header-text { text-align: left; }
+.header-text h2 { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.2; }
+.sub-header { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 11px; }
+.id-pill {
+  background: #ffffff;
+  color: #1e3a8a;
+  font-weight: 700;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 10.5px;
+}
+.card-orange-strip { height: 34px; background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+.profile-avatar-wrapper { margin-top: -30px; display: flex; justify-content: center; }
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  object-fit: cover;
+}
+.card-body { padding: 6px 12px 12px; }
+.worker-name { margin: 2px 0 5px; font-size: 19px; font-weight: 700; color: #111827; }
+.work-wage-pill {
+  display: inline-block;
+  background: #f3f4f6;
+  color: #1f2937;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+.worker-location { margin: 2px 0 8px; font-size: 12px; color: #4b5563; }
+.validity-banner {
+  background: #dcfce7;
+  color: #166534;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.validity-expired-box { background: #fee2e2 !important; color: #991b1b !important; }
+.validity-top { font-weight: 700; font-size: 11.5px; }
+.validity-bottom { font-size: 10.5px; margin-top: 1px; }
+.status-toggle-group {
+  display: inline-flex;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 25px;
+  padding: 3px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+.status-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+}
+.status-btn.active-available { background: #16a34a; color: #ffffff; }
+.status-btn.active-unavailable { background: #dc2626; color: #ffffff; }
+  
+
+
+        /* Modals */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 14px;
+            padding: 20px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .close-btn {
+            position: absolute;
+            top: 12px; right: 15px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        /* Calendar Grid */
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .cal-day-name {
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            padding-bottom: 4px;
+        }
+        .cal-cell {
+            padding: 8px 2px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #94a3b8;
+            position: relative;
+        }
+        .cal-cell.today {
+            border: 2px solid #1d4ed8;
+            color: #1e293b;
+            background: #eff6ff;
+            cursor: pointer;
+        }
+        .cal-cell.present {
+            background: #16a34a !important;
+            color: white !important;
+            border-color: #15803d !important;
+        }
+
+        /* Admin Tabs */
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .admin-tab-btn {
+            flex: 1 1 45%;
+            padding: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+        .admin-tab-btn.active {
+            background: #1b3b82;
+            color: white;
+            border-color: #1b3b82;
+        }
+    </style>
+</head>
+<body>
+    <!-- AUTH SECTION (Registration & Login) -->
+    <div id="authSection" class="container" style="padding-top: 20px;">
+        <div class="card">
+            <div style="text-align: center; margin-bottom: 12px;">
+                <div style="font-size: 36px;">🛠️</div>
+                <h2 style="color: #1b3b82; font-size: 24px; font-weight: 800;">मजदूर साथी</h2>
+                <p style="color: #64748b; font-size: 13px;">अपने काम के अनुसार मालिक या मजदूर मोड चुनें</p>
+            </div>
+
+            <div class="auth-tabs">
+                <div id="tabReg" class="auth-tab active" onclick="switchAuthTab('reg')">नया रजिस्ट्रेशन</div>
+                <div id="tabLogin" class="auth-tab" onclick="switchAuthTab('login')">पुराना लॉगिन</div>
+                </div>
+                
+                  <!-- Registration Form -->
+            <div id="regForm">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+                    <div id="roleOwner" class="role-box active" onclick="selectRole('owner')" style="padding:12px 8px; text-align:center; border-radius:12px; cursor:pointer;">
+                        <div style="font-size:28px; margin-bottom:4px;">👔</div>
+                        <div style="font-weight:800; font-size:14px;">मालिक रजिस्ट्रेशन</div>
+                        <div style="font-size:11px; opacity:0.8;">काम करवाने के लिए</div>
+                    </div>
+                    <div id="roleWorker" class="role-box" onclick="selectRole('worker')" style="padding:12px 8px; text-align:center; border-radius:12px; cursor:pointer;">
+                        <div style="font-size:28px; margin-bottom:4px;">👷‍♂️</div>
+                        <div style="font-weight:800; font-size:14px;">मजदूर रजिस्ट्रेशन</div>
+                        <div style="font-size:11px; opacity:0.8;">काम पाने के लिए</div>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <label class="form-label" style="font-size:12px;">पूरा नाम *</label>
+                        <input type="text" id="regName" class="form-control" placeholder="राजेश शर्मा">
+                    </div>
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <label class="form-label" style="font-size:12px;">मोबाइल नंबर *</label>
+                        <input type="tel" id="regPhone" class="form-control" maxlength="10" placeholder="10 अंक">
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <label class="form-label" style="font-size:12px;">गांव / शहर *</label>
+                        <input type="text" id="regCity" class="form-control" placeholder="शहर का नाम">
+                    </div>
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <label class="form-label" style="font-size:12px;">PIN Code *</label>
+                        <input type="tel" id="regPin" class="form-control" maxlength="6" placeholder="6 अंक">
+                    </div>
+                </div>
+<div id="regPinInfo" style="font-size:12px; font-weight:600; margin:-6px 0 10px 0; color:#15803d;"></div>
+
+                <!-- Extra Fields Only For Worker -->
+                <div id="workerExtraFields" class="hidden">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                        <div class="form-group" style="margin-bottom:8px;">
+                            <label class="form-label" style="font-size:12px;">मुख्य काम *</label>
+                            <select id="regCategory" class="form-control"></select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:8px;">
+                            <label class="form-label" style="font-size:12px;">रोज़ दिहाड़ी (₹) *</label>
+                            <input type="number" id="regWage" class="form-control" placeholder="500">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom:8px;">
+                        <label class="form-label" style="font-size:12px;">📷 मजदूर की फोटो (वैकल्पिक)</label>
+                        <div class="photo-btns">
+                            <label class="cam-btn" style="padding:8px; font-size:12px;">
+                                📷 कैमरा
+                                <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoUpload(event)">
+                            </label>
+                            <label class="gal-btn" style="padding:8px; font-size:12px;">
+                                🖼️ गैलरी
+                                <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+                            </label>
+                        </div>
+                        <p id="photoStatus" style="font-size: 11px; color: #64748b; margin-top: 4px;">अभी कोई फोटो नहीं चुनी गई है</p>
+                    </div>
+                </div>
+
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <div class="form-group" style="margin-bottom:10px;">
+                        <label class="form-label" style="font-size:12px;">पासवर्ड (4+ अंक) *</label>
+                        <div class="pass-wrapper">
+                            <input type="password" id="regPass" class="form-control" placeholder="पासवर्ड">
+                            <button type="button" class="eye-btn" onclick="togglePass('regPass', this)">👁️</button>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:10px;">
+                        <label class="form-label" style="font-size:12px;">दोबारा लिखें *</label>
+                        <div class="pass-wrapper">
+                            <input type="password" id="regPassConfirm" class="form-control" placeholder="पुष्टि करें">
+                            <button type="button" class="eye-btn" onclick="togglePass('regPassConfirm', this)">👁️</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="primary-btn" onclick="registerUser()">✅ रजिस्ट्रेशन पूरा करें</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="hidden">
+                <div class="form-group">
+                    <label class="form-label">मोबाइल नंबर *</label>
+                    <input type="tel" id="loginPhone" class="form-control" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">पासवर्ड *</label>
+                    <div class="pass-wrapper">
+                        <input type="password" id="loginPass" class="form-control" placeholder="अपना पासवर्ड डालें">
+                        <button type="button" class="eye-btn" onclick="togglePass('loginPass', this)">👁️</button>
+                    </div>
+                </div>
+                <button type="button" class="primary-btn" onclick="loginUser()">लॉगिन करें</button>
+                      <div style="text-align:right; margin-top:8px;">
+        <button type="button" onclick="toggleForgotPinBox()" style="background:none; border:none; color:#0f766e; font-size:13px; font-weight:bold; cursor:pointer; text-decoration:underline;">🔑 पासवर्ड / PIN भूल गए?</button>
+      </div>
+
+      <!-- FORGOT PIN / PASSWORD BOX -->
+      <div id="forgotPinBox" class="hidden" style="background:#f0fdfa; border:1px solid #99f6e4; border-radius:10px; padding:12px; margin-top:10px;">
+        <h4 style="color:#0f766e; margin-bottom:8px; font-size:14px;">🔐 नया 4-अंकों का PIN बनाएं</h4>
+        <div id="fpStep1">
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label" style="font-size:12px;">मोबाइल नंबर (10 अंक) *</label>
+            <input type="tel" id="fpPhone" maxlength="10" class="form-input" placeholder="अपना रजिस्टर्ड नंबर डालें">
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label" style="font-size:12px;">मज़दूर ID / प्रोफाइल ID (जैसे MS-8190 या OW-5637) *</label>
+            <input type="text" id="fpUserId" class="form-input" placeholder="अपनी गुप्त ID डालें">
+          </div>
+          <button type="button" class="primary-btn" style="padding:8px; font-size:13px;" onclick="verifyForgotPinUser()">✅ ID की जाँच करें</button>
+        </div>
+
+        <div id="fpStep2" class="hidden">
+          <div style="font-size:12px; color:#059669; font-weight:bold; margin-bottom:8px;" id="fpVerifiedMsg"></div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label" style="font-size:12px;">नया 4-अंकों का PIN बनाएं *</label>
+            <input type="password" id="fpNewPin" maxlength="4" inputmode="numeric" class="form-input" placeholder="नया 4 अंकों का PIN">
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label class="form-label" style="font-size:12px;">नया PIN कन्फर्म करें *</label>
+            <input type="password" id="fpConfirmPin" maxlength="4" inputmode="numeric" class="form-input" placeholder="दोबारा वही PIN डालें">
+          </div>
+          <button type="button" class="primary-btn" style="padding:8px; font-size:13px; background:#059669;" onclick="saveResetPin()">💾 नया PIN सेव करें</button>
+        </div>
+      </div>
+
+            </div>
+        </div>
+    </div>
+    
+<!-- WORKER REGISTRATION PAYMENT MODAL -->
+    <div id="regPaymentModal" class="modal hidden">
+        <div class="modal-content" style="text-align:center;">
+            <button type="button" class="close-btn" onclick="closeModal('regPaymentModal')">✖</button>
+            <h3 style="color:#1b3b82; margin-bottom:6px;">💳 रजिस्ट्रेशन शुल्क भुगतान</h3>
+            <p style="font-size:13px; color:#475569; margin-bottom:10px;">अपनी ID चालू करने के लिए नीचे दिए गए माध्यम से शुल्क जमा करें:</p>
+            
+            <div style="background:#f0fdf4; border:1.5px solid #16a34a; border-radius:10px; padding:10px; margin-bottom:12px;">
+                <div style="font-size:13px; color:#166534;">रजिस्ट्रेशन शुल्क</div>
+                <div id="payModalAmount" style="font-size:26px; font-weight:800; color:#15803d;">₹50</div>
+            </div>
+
+            <button type="button" class="primary-btn" onclick="startRazorpayRegistration()" style="background:#1e3a8a; margin-top:12px;">
+      💳 ऑनलाइन पेमेंट करें (Pay via Razorpay)
+    </button>
+    <p style="font-size:11px; color:#64748b; margin-top:8px;">
+      भुगतान सफल होते ही आपकी 365-दिन की मज़दूर साथी ID अपने आप बन जाएगी।
+    </p>
+
+        </div>
+    </div>
+
+            <!-- Login Form -->
+            <div id="loginForm" class="hidden">
+                <div class="form-group">
+                    <label class="form-label">मोबाइल नंबर *</label>
+                    <input type="tel" id="loginPhone" class="form-control" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">पासवर्ड *</label>
+                    <div class="pass-wrapper">
+                        <input type="password" id="loginPass" class="form-control" placeholder="अपना पासवर्ड डालें">
+                        <button type="button" class="eye-btn" onclick="togglePass('loginPass', this)">👁️</button>
+                    </div>
+                </div>
+                <button type="button" class="primary-btn" onclick="loginUser()">लॉगिन करें</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP HOME SECTION -->
+    <div id="homeSection" class="hidden">
+        <!-- Big Header with Flash & Tiny Square Language Button -->
+        <div class="header" id="appHeader"  style="-webkit-tap-highlight-color: transparent; user-select: none;"
+onclick="handleHeaderTap(event)">
+            <button type="button" class="lang-btn" id="langBtn" onclick="toggleLanguage(event)">EN</button>
+                    <button type="button" id="notifBellBtn" onclick="event.stopPropagation(); openNotifModal();" style="position:absolute; right:10px; bottom:8px; background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.35); border-radius:50%; width:34px; height:34px; font-size:17px; color:#facc15; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+      🔔<span id="notifDot" class="hidden" style="position:absolute; top:2px; right:2px; width:9px; height:9px; background:#ef4444; border-radius:50%; border:1.5px solid #fff;"></span>
+    </button>
+            <div class="logo-row">
+                <span class="logo-icon">🛠️</span>
+                <span class="app-title" id="t-title">मजदूर साथी</span>
+            </div>
+            <div class="tagline" id="t-tagline">हर हाथ को काम</div>
+        </div>
+
+        <!-- Top 3 Buttons -->
+        <div class="nav-buttons">
+            <button type="button" class="nav-btn btn-profile" onclick="openProfileModal()">🪪 <span id="t-profile">प्रोफाइल</span></button>
+            <button type="button" class="nav-btn btn-booking" onclick="openBookingsModal()">
+                📅 <span id="t-booking">बुकिंग</span>
+                <span id="bookingBadge" class="badge hidden">0</span>
+            </button>
+            <button type="button" class="nav-btn btn-logout" onclick="logoutUser()">🚪 <span id="t-logout">लॉगआउट</span></button>
+        </div>
+
+        <div class="container">
+            <!-- Owner Search View -->
+            <div id="ownerSearchArea">
+                <div class="card">
+                    <div class="card-title">🔍 <span id="t-find">मजदूर ढूंढें</span></div>   
+                    <div class="form-group">
+                        <label class="form-label" id="t-cat-label">कैटेगरी चुनें</label>
+                        <select id="searchCategory" class="form-control"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="t-pin-label">पिन कोड दर्ज करें</label>
+                        <input type="tel" id="searchPin" class="form-control" maxlength="6" placeholder="6 अंकों का पिन कोड">
+                    </div>
+                    <div id="searchPinInfo" style="font-size:13px; font-weight:700; margin:-6px 0 10px 0; color:#1b3b82;"></div>
+                    <button type="button" class="primary-btn" onclick="searchWorkers()">🔍 <span id="t-search-btn">मजदूर सर्च करें</span></button>
+                </div>
+
+                <div class="card" id="homeTipCard" style="text-align: center; color: #475569; font-size: 14px;">
+                    मजदूर खोजने के लिए 6 अंकों का PIN Code डालें।<br>काम की श्रेणी चुनना जरूरी नहीं है।
+                </div>
+            </div>
+ 
+         <!-- Home Page Bottom Action Buttons -->
+        <div id="bottomActionBar" class="card" style="position:static; display:flex; justify-content:space-between; align-items:center; gap:6px; margin-top:12px; padding:10px; box-sizing:border-box; width:100%;">
+          <button type="button" class="bottom-action" id="bottomLangBtn" onclick="toggleLanguage(event)" style="flex:1; min-width:0; padding:10px 4px; border-radius:10px; font-size:12.5px; font-weight:700; white-space:nowrap;">🌐 EN</button>
+          <button type="button" class="bottom-action" id="bottomHelpBtn" onclick="openHelpModal()" style="flex:1; min-width:0; padding:10px 4px; border-radius:10px; font-size:12.5px; font-weight:700; white-space:nowrap;">💬 मदद</button>
+          <button type="button" class="bottom-action" id="bottomPayBtn" onclick="showPaymentComingSoon()" style="flex:1.25; min-width:0; padding:10px 4px; border-radius:10px; font-size:12.5px; font-weight:700; white-space:nowrap;">💳 ID रिचार्ज</button>
+        </div>
+
+    </div>
+        </div>
+    <!-- SEPARATE PIN SEARCH RESULTS PAGE -->
+    <div id="searchResultsPage" class="container hidden" style="padding-top:10px; padding-bottom:24px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <button type="button" onclick="closeSearchResultsPage()" style="background:#1e3a8a; color:#ffffff; border:none; padding:8px 16px; border-radius:20px; font-size:13.5px; font-weight:700; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.15);">← वापस जाएं</button>
+            <span style="font-size:13px; font-weight:700; color:#475569;">सर्च परिणाम</span>
+        </div>
+        <div id="searchResultsArea"></div>
+    </div>
+
+    <!-- REGISTRATION SUCCESS POPUP -->
+    <div id="regSuccessModal" class="modal hidden">
+        <div class="modal-content" style="text-align: center;">
+            <div style="font-size: 48px; margin-bottom: 10px;">✅</div>
+            <h3 style="color: #16a34a; margin-bottom: 10px;">आपका रजिस्ट्रेशन कंप्लीट हो गया!</h3>
+            <p style="font-size: 15px; color: #334155; margin-bottom: 18px;">अपनी प्रोफाइल में आईडी देखें।</p>
+            <button type="button" class="primary-btn" onclick="closeRegSuccess()">ठीक है, आगे बढ़ें</button>
+        </div>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div id="profileModal" class="modal hidden">
+        <div class="modal-content">
+            <button type="button" class="close-btn" onclick="closeModal('profileModal')">&times;</button>
+            <h3 style="color: #1b3b82; margin-bottom: 14px;">🪪 मेरी प्रोफाइल</h3>
+            <div id="profileModalBody"></div>
+        </div>
+    </div>
+    <!-- WORKER ID CARD MODAL -->
+    <div id="workerIdModal" class="modal hidden">
+        <div class="modal-content" style="padding:12px;">
+            <button type="button" class="close-btn" onclick="closeModal('workerIdModal')">&times;</button>
+            <h3 style="color:#1b3b82; margin-bottom:10px;">🪪 मेरा डिजिटल ID कार्ड</h3>
+            <div id="workerHomeCard"></div>
+        </div>
+    </div>
+
+    <!-- WORKER EDIT PROFILE MODAL -->
+    <div id="editProfileModal" class="modal hidden">
+      <div class="modal-content">
+        <button type="button" class="close-btn" onclick="closeModal('editProfileModal')">&times;</button>
+        <h3 style="color:#1b3b82;margin-bottom:14px;">✏️ प्रोफाइल एडिट करें</h3>
+        <div class="form-group"><label class="form-label">पूरा नाम *</label><input id="editName" class="form-control" type="text"></div>
+        <div class="form-group"><label class="form-label">मोबाइल नंबर</label><input id="editPhone" class="form-control" type="tel" maxlength="10" inputmode="numeric"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div class="form-group"><label class="form-label">गांव / शहर *</label><input id="editCity" class="form-control" type="text"></div>
+          <div class="form-group"><label class="form-label">PIN Code *</label><input id="editPin" class="form-control" type="tel" maxlength="6"></div>
+        </div>
+        <div id="editPinInfo" style="font-size:12px;font-weight:600;color:#15803d;margin:-6px 0 10px;"></div>
+        <div class="form-group"><label class="form-label">मुख्य काम *</label><select id="editCategory" class="form-control"></select></div>
+        <div class="form-group"><label class="form-label">रोज़ दिहाड़ी (₹) *</label><input id="editWage" class="form-control" type="number"></div>
+        <div class="form-group"><label class="form-label">फोटो (वैकल्पिक)</label><div class="photo-btns"><label class="cam-btn">📷 कैमरा<input type="file" accept="image/*" capture="environment" style="display:none" onchange="handleEditPhotoUpload(event)"></label><label class="gal-btn">🖼️ गैलरी<input type="file" accept="image/*" style="display:none" onchange="handleEditPhotoUpload(event)"></label></div><p id="editPhotoStatus" style="font-size:11px;color:#64748b;margin-top:4px;">मौजूदा फोटो बनी रहेगी, नई फोटो चुनना वैकल्पिक है</p></div>
+        <button type="button" class="primary-btn" onclick="saveEditedWorkerProfile()">💾 बदलाव सेव करें</button>
+      </div>
+    </div>
+
+    <!-- BOOKINGS & REQUESTS MODAL -->
+    <div id="bookingsModal" class="modal hidden">
+        <div class="modal-content">
+            <button type="button" class="close-btn" onclick="closeModal('bookingsModal')">&times;</button>
+            <h3 style="color: #1b3b82; margin-bottom: 14px;" id="bookingsModalTitle">📅 बुकिंग और हाज़िरी</h3>
+            <div id="bookingsModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ATTENDANCE CALENDAR MODAL -->
+    <div id="calendarModal" class="modal hidden">
+        <div class="modal-content">
+            <button type="button" class="close-btn" onclick="closeModal('calendarModal')">&times;</button>
+            <h3 style="color: #1b3b82; margin-bottom: 6px;">📅 हाज़िरी कैलेंडर</h3>
+            <p id="calWorkerTitle" style="font-size: 13px; color: #475569; margin-bottom: 10px;"></p>
+            <div id="calendarContainer"></div>
+            <div id="calendarSummary" style="margin-top: 14px; padding: 12px; background: #eff6ff; border-radius: 10px; text-align: center; font-weight: 700; color: #1e3a8a;"></div>
+        </div>
+    </div>
+
+    <!-- ADMIN PANEL MODAL -->
+    <div id="adminModal" class="modal hidden">
+        <div class="modal-content">
+            <button type="button" class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+            <h3 style="color: #1b3b82; margin-bottom: 14px;">🔐 एडमिन कंट्रोल पैनल</h3>
+
+            <!-- Admin PIN Login -->
+            <div id="adminLoginView">
+                <div class="form-group">
+                    <label class="form-label">एडमिन PIN दर्ज करें</label>
+                    <div class="pass-wrapper">
+                        <input type="password" id="adminPinInput" class="form-control" maxlength="6" placeholder="PIN डालें">
+                        <button type="button" class="eye-btn" onclick="togglePass('adminPinInput', this)">👁️</button>
+                    </div>
+                </div>
+                <button type="button" class="primary-btn" onclick="unlockAdmin()">पैनल खोलें</button>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="adminDashboardView" class="hidden">
+                <div class="admin-tabs">
+                    <button type="button" id="atab-workers" class="admin-tab-btn active" onclick="switchAdminTab('workers')">👷 मजदूर कंट्रोल</button>
+                    <button type="button" id="atab-cats" class="admin-tab-btn" onclick="switchAdminTab('cats')">📂 कैटेगरी कंट्रोल</button>
+                    <button type="button" id="atab-pay" class="admin-tab-btn" onclick="switchAdminTab('pay')">💳 पेमेंट कंट्रोल</button>
+                    <button type="button" id="atab-pin" class="admin-tab-btn" onclick="switchAdminTab('pin')">🔑 PIN बदलें</button>
+        <button type="button" id="atab-help" class="admin-tab-btn" onclick="switchAdminTab('help')">📞 मदद नंबर</button>
+                  <button type="button" id="atab-notify" class="admin-tab-btn" onclick="switchAdminTab('notify')">📢 सूचना भेजें</button>
+                </div>
+                <!-- Tab 1: Worker Control (Only Block/Unblock & Delete, NO Add Worker) -->
+                <div id="apanel-workers">
+                    <p style="font-size: 12px; color: #64748b; margin-bottom: 10px;">रजिस्टर्ड मजदूरों को ब्लॉक या डिलीट करें:</p>
+                    <div id="adminWorkersList"></div>
+                </div>
+
+                <!-- Tab 2: Category Control -->
+                <div id="apanel-cats" class="hidden">
+                    <div class="form-group" style="display: flex; gap: 6px;">
+                        <input type="text" id="newCatInput" class="form-control" placeholder="नई कैटेगरी का नाम">
+                        <button type="button" class="primary-btn" style="width: auto; padding: 0 16px;" onclick="addCategory()">जोड़ें</button>
+                    </div>
+                    <div id="adminCatsList"></div>
+                </div>
+                <!-- Tab 3: Payment Control (ON/OFF, Fee, Live Camera & Gallery QR Upload) -->
+                <div id="apanel-pay" class="hidden">
+                    <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #cbd5e1;">
+                        <label class="form-label">रजिस्ट्रेशन पेमेंट सिस्टम</label>
+                        <select id="adminPayEnabled" class="form-control">
+                            <option value="off">🔴 बंद (अभी रजिस्ट्रेशन फ्री है)</option>
+                            <option value="on">🟢 चालू (मजदूर से शुल्क लें)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">रजिस्ट्रेशन शुल्क (₹ में)</label>
+                        <input type="number" id="adminPayAmount" class="form-control" placeholder="जैसे: 50">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">UPI ID दर्ज करें</label>
+                        <input type="text" id="adminUpiInput" class="form-control" placeholder="जैसे: mazdoorsaathi@upi">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">पेमेंट QR Code अपलोड करें</label>
+                        <div class="photo-btns">
+                            <label class="cam-btn">
+                                📷 कैमरे से QR फोटो लें
+                                <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="uploadAdminQR(event)">
+                            </label>
+                            <label class="gal-btn">
+                                🖼️ गैलरी से QR चुनें
+                                <input type="file" accept="image/*" style="display:none;" onchange="uploadAdminQR(event)">
+                            </label>
+                        </div>
+                    </div>
+                    <div id="adminQrPreview" style="text-align: center; margin: 10px 0;"></div>
+                    <button type="button" class="primary-btn" onclick="savePaymentSettings()">पेमेंट सेटिंग सेव करें</button>
+                </div>
+
+                <!-- Tab 4: Change Admin PIN -->
+                <div id="apanel-pin" class="hidden">
+                    <div class="form-group">
+                        <label class="form-label">नया एडमिन PIN लिखें</label>
+                        <div class="pass-wrapper">
+                            <input type="password" id="newAdminPin" class="form-control" maxlength="6" placeholder="नया PIN डालें">
+                            <button type="button" class="eye-btn" onclick="togglePass('newAdminPin', this)">👁️</button>
+                        </div>
+                    </div>
+                    <button type="button" class="primary-btn" onclick="changeAdminPin()">PIN अपडेट करें</button>
+                </div>
+                <!-- Tab 5: Help Number Control -->
+<div id="apanel-help" class="hidden">
+  <div class="form-group">
+    <label class="form-label">📞 एडमिन मदद नंबर (WhatsApp/कॉल)</label>
+    <input type="tel" id="adminHelpPhoneInput" class="form-input" maxlength="10" placeholder="10 अंकों का नंबर">
+  </div>
+  <button type="button" class="primary-btn" onclick="saveHelpPhone()">💾 नंबर सेव करें</button>
+  <button type="button" class="primary-btn" style="background:#dc2626;margin-top:8px;" onclick="removeHelpPhone()">🗑️ नंबर हटाएं</button>
+</div>
+    <!-- Tab 6: Notification Control -->
+        <div id="apanel-notify" class="hidden">
+      <div class="form-group">
+        <label class="form-label">📱 मोबाइल नंबर (केवल 1 व्यक्ति को भेजने के लिए - सबके लिए खाली छोड़ें):</label>
+        <input type="tel" id="adminNotifPhone" maxlength="10" class="form-input" placeholder="10 अंकों का नंबर डालें (या खाली छोड़ें)">
+      </div>
+      <div class="form-group">
+        <label class="form-label">📢 सूचना / ऑफर संदेश लिखें:</label>
+        <textarea id="adminNotifText" rows="4" class="form-input" placeholder="यहाँ अपना संदेश, ऑफर या ID रिचार्ज की सूचना लिखें..."></textarea>
+      </div>
+      <button type="button" class="primary-btn" onclick="saveAdminNotif()">📤 सूचना भेजें</button>
+      <button type="button" class="primary-btn" style="background:#ef4444; margin-top:8px;" onclick="clearAdminNotif()">🗑️ सभी की सूचना हटाएं</button>
+    </div>
+            </div>
+        </div>
+    </div>
+<!-- HELP CHAT MODAL -->
+<div id="helpModal" class="modal hidden">
+  <div class="modal-content">
+    <button type="button" class="close-btn" onclick="closeModal('helpModal')">✖</button>
+    <h3 style="color:#0f766e;margin-bottom:12px;" id="t-help-title">💬 मदद / Help</h3>
+    <div id="helpModalBody" style="text-align:center;"></div>
+  </div>
+</div>
+<!-- NOTIFICATION MODAL -->
+<div id="notifModal" class="modal hidden">
+  <div class="modal-content">
+    <button type="button" class="close-btn" onclick="closeModal('notifModal')">✕</button>
+    <h3 style="color:#0f766e; margin-bottom:10px;">🔔 ज़रूरी सूचना / ऑफर</h3>
+        <div id="notifModalBody" style="text-align:left; font-size:14px; color:#1e293b; background:#f8fafc; padding:8px; border-radius:8px; border:1px solid #e2e8f0; max-height:60vh; overflow-y:auto;"></div>
+
+  </div>
+</div>
+<!-- LANGUAGE SELECTION MODAL -->
+<div id="langModal" class="modal hidden">
+  <div class="modal-content" style="max-width:340px;">
+    <button type="button" class="close-btn" onclick="closeModal('langModal')">✕</button>
+    <h3 style="color:#0f766e; margin-bottom:12px;">🌐 भाषा चुनें / Select Language</h3>
+    <div id="langOptionsGrid" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <button type="button" id="lopt-hi" onclick="selectAppLang('hi')" style="padding:10px; border-radius:8px; border:2px solid #0f766e; background:#f0fdfa; font-weight:bold; font-size:14px; cursor:pointer;">🇮🇳 हिंदी (Hindi)</button>
+      <button type="button" id="lopt-en" onclick="selectAppLang('en')" style="padding:10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:bold; font-size:14px; cursor:pointer;">🇬🇧 English</button>
+      <button type="button" id="lopt-bn" onclick="selectAppLang('bn')" style="padding:10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:bold; font-size:14px; cursor:pointer;">বাংলা (Bengali)</button>
+      <button type="button" id="lopt-mr" onclick="selectAppLang('mr')" style="padding:10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:bold; font-size:14px; cursor:pointer;">मराठी (Marathi)</button>
+      <button type="button" id="lopt-ta" onclick="selectAppLang('ta')" style="padding:10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:bold; font-size:14px; cursor:pointer;">தமிழ் (Tamil)</button>
+      <button type="button" id="lopt-gu" onclick="selectAppLang('gu')" style="padding:10px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-weight:bold; font-size:14px; cursor:pointer;">ગુજરાતી (Gujarati)</button>
+    </div>
+  </div>
+</div>
+    <script>
+        // Safe Storage Wrapper (Prevents crashes in restricted mobile browsers)
+        const MemoryStore = {};
+        function safeGet(key, fallback) {
+            try {
+                const val = localStorage.getItem(key);
+                return val ? JSON.parse(val) : (MemoryStore[key] || fallback);
+            } catch (e) {
+                return MemoryStore[key] || fallback;
+            }
+        }
+        // Firebase Realtime Database can return numeric-key objects instead of arrays.
+        // Keep the app's worker/user collection in one predictable array format.
+        function normalizeUsers(value) {
+            if (Array.isArray(value)) return value.filter(Boolean);
+            if (value && typeof value === 'object') return Object.keys(value)
+                .sort((a, b) => String(a).localeCompare(String(b), undefined, {numeric:true}))
+                .map(key => value[key]).filter(item => item && typeof item === 'object');
+            return [];
+        }
+
+        function safeSet(key, value) {
+            MemoryStore[key] = value;
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {}
+        }
+        function safeRemove(key) {
+            delete MemoryStore[key];
+            try {
+                localStorage.removeItem(key);
+            } catch (e) {}
+        }
+        // Load Firebase SDK & Connect Realtime Database
+        (function() {
+            const base = 'https://' + ['www', 'gstatic', 'com'].join('.') + '/firebasejs/10.12.2/';
+            const s1 = document.createElement('script');
+            s1.src = base + 'firebase-app-compat.js';
+            s1.onload = function() {
+                const s2 = document.createElement('script');
+                s2.src = base + 'firebase-database-compat.js';
+                s2.onload = function() {
+                    const firebaseConfig = {
+                        apiKey: "AIzaSyBWCeEousFquGE91Wdafoq_uV0R36N-KL8",
+                 authDomain: ['majdoor-sathi-e97c1', 'firebaseapp', 'com'].join('.'),
+                        databaseURL: "https://" + "majdoor-sathi-e97c1-default-rtdb.asia-southeast1.firebasedatabase.app",
+                        projectId: "majdoor-sathi-e97c1",
+                        storageBucket: "majdoor-sathi-e97c1.firebasestorage.app",
+                        messagingSenderId: "1066087191412",
+                        appId: "1:1066087191412:web:3020d6291c31db97389221"
+                    };
+                    firebase.initializeApp(firebaseConfig);
+                    const fbDb = firebase.database();
+
+                    const syncKeys = {
+                        'ms_v4_users': 'majdoor_sathi/v4_users',
+                        'ms_v4_bookings': 'majdoor_sathi/v4_bookings',
+                        'ms_v4_payment': 'majdoor_sathi/v4_payment',
+                        'ms_v4_categories': 'majdoor_sathi/v4_categories',
+                            'ms_v4_global_notif_list': 'majdoor_sathi/v4_global_notif_list'
+                    };
+                    const origSafeSet = safeSet;
+                    safeSet = function(key, value) {
+                        origSafeSet(key, value);
+                        if (syncKeys.hasOwnProperty(key)) {
+                            return fbDb.ref(syncKeys[key]).set(value).catch(function(error) {
+                                console.error('Firebase write failed for ' + key, error);
+                                throw error;
+                            });
+                        }
+                        return Promise.resolve();
+                    };
+
+                    Object.keys(syncKeys).forEach(function(k) {
+                        fbDb.ref(syncKeys[k]).on('value', function(snap) {
+                            const val = snap.val();
+                            if (val !== null) {
+                                origSafeSet(k, val);
+                                if (k === 'ms_v4_users') {
+                                    users = normalizeUsers(val);
+                                    origSafeSet('ms_v4_users', users);
+                                    // Keep the signed-in worker's card in sync with Firebase updates.
+                                    if (currentUser && currentUser.phone) {
+                                        const userList = users;
+                                        const freshUser = userList.find(u => u && cleanDigits(u.phone) === cleanDigits(currentUser.phone));
+                                        if (freshUser && !freshUser.blocked) {
+                                            currentUser = freshUser;
+                                            origSafeSet('ms_v4_current_user', currentUser);
+                                            if (currentUser.role === 'worker' && typeof renderWorkerHomeCard === 'function') renderWorkerHomeCard();
+                                        }
+                                    }
+                                }
+                                if (k === 'ms_v4_categories') categories = val;
+                                if (k === 'ms_v4_bookings') {
+                                    bookings = val;
+                                    if (typeof updateBookingBadge === 'function') updateBookingBadge();
+                                }
+                            }
+                        });
+                    });
+                };
+                document.head.appendChild(s2);
+            };
+            document.head.appendChild(s1);
+        })();
+
+        // App State
+        let users = normalizeUsers(safeGet('ms_v4_users', []));
+        let bookings = safeGet('ms_v4_bookings', []);
+        let categories = safeGet('ms_v4_categories', ['राजमिस्त्री', 'मजदूर', 'इलेक्ट्रीशियन', 'प्लंबर', 'पेंटर', 'बढ़ई']);
+        let adminPin = safeGet('ms_v4_admin_pin', '1234');
+        let paymentConfig = safeGet('ms_v4_payment', { upi: '', qr: '' });
+        let currentUser = safeGet('ms_v4_current_user', null);
+
+        let selectedRole = 'owner';
+        let uploadedPhotoBase64 = '';
+        let isEnglish = false;
+        let currentLanguage = 'hi'; // hi, en, ta
+
+        // Clean Digits & Strings Helper
+        function cleanText(str) {
+            return String(str || '').trim();
+        }
+        function cleanDigits(str) {
+            const hindiNums = {'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'};
+            return String(str || '').replace(/[०-९]/g, m => hindiNums[m]).replace(/\s+/g, '').trim();
+        }
+
+        // Toggle Show/Hide Password
+        function togglePass(inputId, btn) {
+            const inp = document.getElementById(inputId);
+            if (inp.type === 'password') {
+                inp.type = 'text';
+                btn.innerText = '🙈';
+            } else {
+                inp.type = 'password';
+                btn.innerText = '👁️';
+            }
+        }
+
+        // Initialize App
+        window.onload = function() {
+            populateCategoryDropdowns();
+         renderRegPaymentBox();
+            if (currentUser) {
+                // Refresh user from master list
+                const freshUser = users.find(u => u.phone === currentUser.phone);
+                if (freshUser && !freshUser.blocked) {
+                    currentUser = freshUser;
+                    safeSet('ms_v4_current_user', currentUser);
+                    showHomeScreen();
+                } else {
+                    logoutUser(true);
+                }
+            }
+        };
+
+        // Category labels are translated for display only; stored category values remain unchanged.
+        const categoryEnglishMap = {
+            'राजमिस्त्री':'Mason', 'मिस्त्री':'Mason', 'बढ़ई':'Carpenter', 'कारपेंटर':'Carpenter',
+            'प्लंबर':'Plumber', 'इलेक्ट्रीशियन':'Electrician', 'वेल्डर':'Welder', 'पेंटर':'Painter',
+            'मजदूर':'Labourer', 'लेबर':'Labourer', 'हेल्पर':'Helper', 'सफाई':'Cleaning',
+            'टाइल्स':'Tile Worker', 'टाइल मिस्त्री':'Tile Worker', 'छत':'Roof Worker', 'कृषि':'Agriculture',
+            'ड्राइवर':'Driver', 'गार्ड':'Security Guard', 'अन्य':'Other'
+        };
+        const categoryTamilMap = {
+            'राजमिस्त्री':'கொத்தனார்', 'मिस्त्री':'மேஸ்திரி', 'बढ़ई':'தச்சர்', 'कारपेंटर':'தச்சர்',
+            'प्लंबर':'குழாய் தொழிலாளர்', 'इलेक्ट्रीशियन':'மின்சாரப் பணியாளர்', 'वेल्डर':'வெல்டர்', 'पेंटर':'பெயிண்டர்',
+            'मजदूर':'தொழிலாளர்', 'लेबर':'தொழிலாளர்', 'हेल्पर':'உதவியாளர்', 'सफाई':'துப்புரவு',
+            'टाइल्स':'டைல்ஸ் தொழிலாளர்', 'टाइल मिस्त्री':'டைல்ஸ் மேஸ்திரி', 'छत':'கூரை வேலை', 'कृषि':'விவசாயம்',
+            'ड्राइवर':'ஓட்டுநர்', 'गार्ड':'காவலர்', 'अन्य':'மற்றவை'
+        };
+        function translateCategory(c) {
+  if (typeof getTranslatedStr === 'function') {
+    const res = getTranslatedStr(c, currentLanguage);
+    if (res && res !== c) return res;
+  }
+  if (currentLanguage === 'en' && typeof categoryEnglishMap !== 'undefined') return categoryEnglishMap[c] || c;
+  if (currentLanguage === 'ta' && typeof categoryTamilMap !== 'undefined') return categoryTamilMap[c] || c;
+  return c;
+}
+        function populateCategoryDropdowns() {
+            const regCat = document.getElementById('regCategory');
+            const searchCat = document.getElementById('searchCategory');
+            if (regCat) regCat.innerHTML = categories.map(c => `<option value="${c}">${translateCategory(c)}</option>`).join('');
+                        if (searchCat) searchCat.innerHTML = `<option value="All">${typeof getTranslatedStr === 'function' ? getTranslatedStr('सभी श्रेणियां', currentLanguage) : 'सभी श्रेणियां'}</option>` + categories.map(c => `<option value="${c}">${translateCategory(c)}</option>`).join('');
+            const editCat = document.getElementById('editCategory');
+            if (editCat) { const selected = editCat.value; editCat.innerHTML = categories.map(c => `<option value="${c}">${translateCategory(c)}</option>`).join(''); editCat.value = selected; }
+        }
+        // Auth Tab & Role Switching
+        function switchAuthTab(tab) {
+            document.getElementById('tabReg').classList.toggle('active', tab === 'reg');
+            document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+            document.getElementById('regForm').classList.toggle('hidden', tab !== 'reg');
+            document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+        }
+
+        function selectRole(role) {
+            selectedRole = role;
+            document.getElementById('roleOwner').classList.toggle('active', role === 'owner');
+            document.getElementById('roleWorker').classList.toggle('active', role === 'worker');
+            document.getElementById('workerExtraFields').classList.toggle('hidden', role !== 'worker');
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 200;
+                    const scale = maxW / img.width;
+                    canvas.width = maxW;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    uploadedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.7);
+                    document.getElementById('photoStatus').innerText = "✅ फोटो चुन ली गई है";
+                    document.getElementById('photoStatus').style.color = "#16a34a";
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+        let pendingWorkerUser = null;
+
+        // Register User (Owner or Worker)
+        function registerUser() {
+            const name = cleanText(document.getElementById('regName').value);
+            const phone = cleanDigits(document.getElementById('regPhone').value);
+            const city = cleanText(document.getElementById('regCity').value);
+            const pin = cleanDigits(document.getElementById('regPin').value);
+            const pass = cleanText(document.getElementById('regPass').value);
+            const passConf = cleanText(document.getElementById('regPassConfirm').value);
+
+            if (!name || phone.length !== 10 || !city || pin.length !== 6) {
+                alert("कृपया नाम, 10 अंकों का मोबाइल नंबर, गांव/शहर और 6 अंकों का PIN Code सही से भरें।");
+                return;
+            }
+            if (pass.length < 4) {
+                alert("पासवर्ड कम से कम 4 अंकों का रखें।");
+                return;
+            }
+            if (pass !== passConf) {
+                alert("दोनों पासवर्ड आपस में मेल नहीं खा रहे हैं।");
+                return;
+            }
+
+            let category = '';
+            let wage = '';
+            if (selectedRole === 'worker') {
+                category = document.getElementById('regCategory').value;
+                wage = cleanDigits(document.getElementById('regWage').value);
+                if (!wage) {
+                    alert("कृपया अपनी रोज़ाना की दिहाड़ी (₹) दर्ज करें।");
+                    return;
+                }
+            }
+
+            const workerId = selectedRole === 'worker' ? ('MS-' + Math.floor(1000 + Math.random() * 9000)) : ('OW-' + Math.floor(1000 + Math.random() * 9000));
+
+            const newUser = {
+                id: workerId,
+                role: selectedRole,
+                name: name,
+                phone: phone,
+                city: city,
+                pin: pin,
+                category: category,
+                wage: wage,
+                photo: uploadedPhotoBase64,
+                pass: pass,
+                blocked: false,
+                validityStart: selectedRole === 'worker' ? Date.now() : null,
+                validityEnd: selectedRole === 'worker' ? Date.now() + 365*24*60*60*1000 : null
+            };
+const cfg = safeGet('ms_v4_payment', { enabled: 'off', amount: '50', upi: '', qr: '' });
+const isPayOn = (cfg.enabled === 'on' || cfg.enabled === true || cfg.enabled === 'true' || cfg.enabled === 'yes');
+if (selectedRole === 'worker' && isPayOn) {
+
+                pendingWorkerUser = newUser;
+                const amt = cfg.amount || '365';
+                document.getElementById('payModalAmount').innerText = '₹' + amt;
+                
+                document.getElementById('regPaymentModal').classList.remove('hidden');
+                return;
+            }
+
+            completeRegistrationSave(newUser);
+        }
+
+        async function completeRegistrationSave(newUser) {
+            try {
+           if (newUser && newUser.role === 'worker' && !newUser.validityEnd) {
+    const nowMs = Date.now();
+    const totalDays = Number(newUser.validityDays) || 365;
+    newUser.validityStart = nowMs;
+    newUser.validityDays = totalDays;
+    newUser.validityEnd = nowMs + (totalDays * 24 * 60 * 60 * 1000);
+  }
+   
+                users = normalizeUsers(safeGet('ms_v4_users', users));
+                const existingIndex = users.findIndex(u => cleanDigits(u.phone) === newUser.phone);
+                if (existingIndex >= 0) users[existingIndex] = newUser;
+                else users.push(newUser);
+
+                // Save locally first, then wait for Firebase confirmation when connected.
+                const saveResult = safeSet('ms_v4_users', users);
+                currentUser = newUser;
+                safeSet('ms_v4_current_user', currentUser);
+                if (saveResult && typeof saveResult.then === 'function') await saveResult;
+
+                if (newUser.role === 'worker') {
+                    const modal = document.getElementById('regSuccessModal');
+                    if (modal) modal.classList.remove('hidden');
+                    else showHomeScreen();
+                } else showHomeScreen();
+            } catch (saveError) {
+                console.error('Registration Firebase save failed:', saveError);
+                alert('रजिस्ट्रेशन मोबाइल में सुरक्षित हुआ, लेकिन Firebase सर्वर पर सेव नहीं हो पाया। इंटरनेट/Database Rules जाँचें और फिर प्रयास करें।');
+            }
+        }
+
+        function closeRegSuccess() {
+            document.getElementById('regSuccessModal').classList.add('hidden');
+            showHomeScreen();
+        }
+
+        // Reliable Login Function
+        function loginUser() {
+            users = normalizeUsers(safeGet('ms_v4_users', users));
+            const phone = cleanDigits(document.getElementById('loginPhone').value);
+            const pass = cleanText(document.getElementById('loginPass').value);
+
+            if (phone.length !== 10 || !pass) {
+                alert("कृपया 10 अंकों का मोबाइल नंबर और पासवर्ड डालें।");
+                return;
+            }
+
+            users = normalizeUsers(safeGet('ms_v4_users', users));
+            const found = users.find(u => cleanDigits(u.phone) === phone && cleanText(u.pass) === pass);
+
+            if (!found) {
+                alert("मोबाइल नंबर या पासवर्ड गलत है! अगर आपने नया अकाउंट नहीं बनाया है तो पहले 'नया रजिस्ट्रेशन' करें।");
+                return;
+            }
+            if (found.blocked) {
+                alert("आपका अकाउंट एडमिन द्वारा ब्लॉक कर दिया गया है।");
+                return;
+            }
+
+            currentUser = found;
+            safeSet('ms_v4_current_user', currentUser);
+            showHomeScreen();
+        }
+        let fpVerifiedPhone = '';
+
+function toggleForgotPinBox() {
+  const box = document.getElementById('forgotPinBox');
+  if (!box) return;
+  box.classList.toggle('hidden');
+  document.getElementById('fpStep1').classList.remove('hidden');
+  document.getElementById('fpStep2').classList.add('hidden');
+  document.getElementById('fpPhone').value = document.getElementById('loginPhone').value || '';
+  document.getElementById('fpUserId').value = '';
+  document.getElementById('fpNewPin').value = '';
+  document.getElementById('fpConfirmPin').value = '';
+  fpVerifiedPhone = '';
+}
+
+function verifyForgotPinUser() {
+  const phone = cleanDigits(document.getElementById('fpPhone').value).slice(-10);
+  const uid = cleanText(document.getElementById('fpUserId').value).toUpperCase();
+  if (phone.length !== 10 || !uid) {
+    alert("⚠️ कृपया अपना 10 अंकों का मोबाइल नंबर और मज़दूर/प्रोफाइल ID दोनों डालें।");
+    return;
+  }
+  const allUsers = normalizeUsers(safeGet('ms_v4_users', []));
+  const found = allUsers.find(u => cleanDigits(u.phone).slice(-10) === phone && cleanText(u.id).toUpperCase() === uid);
+  if (!found) {
+    alert("❌ मोबाइल नंबर या ID गलत है! यदि आप अपनी ID भूल गए हैं, तो एडमिन से संपर्क करें।");
+    return;
+  }
+  fpVerifiedPhone = phone;
+  document.getElementById('fpVerifiedMsg').innerText = `✅ नमस्ते ${found.name}! अब अपना नया 4-अंकों का PIN सेट करें:`;
+  document.getElementById('fpStep1').classList.add('hidden');
+  document.getElementById('fpStep2').classList.remove('hidden');
+}
+
+function saveResetPin() {
+  const newPin = cleanText(document.getElementById('fpNewPin').value);
+  const confirmPin = cleanText(document.getElementById('fpConfirmPin').value);
+  if (!/^\d{4}$/.test(newPin)) {
+    alert("⚠️ कृपया केवल 4 अंकों (गिनती) का नया PIN डालें।");
+    return;
+  }
+  if (newPin !== confirmPin) {
+    alert("⚠️ दोनों PIN एक जैसे नहीं हैं! कृपया सही कन्फर्म PIN डालें।");
+    return;
+  }
+  let allUsers = normalizeUsers(safeGet('ms_v4_users', []));
+  const idx = allUsers.findIndex(u => cleanDigits(u.phone).slice(-10) === fpVerifiedPhone);
+  if (idx === -1) {
+    alert("⚠️ यूज़र रिकॉर्ड नहीं मिला, कृपया दोबारा कोशिश करें।");
+    return;
+  }
+  allUsers[idx].pass = newPin;
+  safeSet('ms_v4_users', allUsers);
+  document.getElementById('loginPhone').value = fpVerifiedPhone;
+  document.getElementById('loginPass').value = newPin;
+  document.getElementById('forgotPinBox').classList.add('hidden');
+  alert("✅ आपका नया 4-अंकों का PIN सफलतापूर्वक सेव हो गया है! अब आप लॉगिन करें।");
+}
+
+        function logoutUser(silent) {
+            if (!silent && !confirm("क्या आप लॉगआउट करना चाहते हैं?")) return;
+            currentUser = null;
+            safeRemove('ms_v4_current_user');
+            const hs = document.getElementById('homeSection');
+            const as = document.getElementById('authSection');
+            if (hs) { hs.classList.add('hidden'); hs.style.display = 'none'; }
+            if (as) { as.classList.remove('hidden'); as.style.display = 'block'; }
+            switchAuthTab('login');
+        }
+
+        function showHomeScreen() {
+  const actionBar = document.getElementById("bottomActionBar"); if (actionBar) actionBar.classList.remove("hidden");
+            const as = document.getElementById('authSection');
+            const hs = document.getElementById('homeSection');
+            if (as) { as.classList.add('hidden'); as.style.display = 'none'; }
+            if (hs) { hs.classList.remove('hidden'); hs.style.display = 'block'; }
+            updateBookingBadge();
+
+                    const osa = document.getElementById('ownerSearchArea');
+        if (osa) osa.classList.remove('hidden');
+        if (currentUser.role === 'worker' && typeof renderWorkerHomeCard === 'function') renderWorkerHomeCard();
+
+        }
+
+        // Render Fixed ID Card on Worker's Home Screen
+                function parseAnyTimestamp(val) {
+            if (val === undefined || val === null || val === '') return NaN;
+            if (typeof val === 'number') return Number.isFinite(val) && val > 0 ? val : NaN;
+            const num = Number(val);
+            if (Number.isFinite(num) && num > 0) return num;
+            const parsed = Date.parse(String(val));
+            return Number.isFinite(parsed) && parsed > 0 ? parsed : NaN;
+        }
+        function workerValidityInfo(user) {
+            const totalDays = Number(user && user.validityDays) || 365;
+            let end = parseAnyTimestamp(user && user.validityEnd);
+            if (!Number.isFinite(end) && user) {
+                const candidates = [user.validityStart, user.registeredAt, user.createdAt, user.registrationDate, user.regDate];
+                for (let i = 0; i < candidates.length; i++) {
+                    const start = parseAnyTimestamp(candidates[i]);
+                    if (Number.isFinite(start)) {
+                        end = start + (totalDays * 24 * 60 * 60 * 1000);
+                        break;
+                    }
+                }
+            }
+            if (!Number.isFinite(end)) return { expired: false, days: totalDays, totalDays: totalDays, end: null, missing: true };
+            const msLeft = end - Date.now();
+            return {
+                expired: msLeft <= 0,
+                days: Math.max(0, Math.ceil(msLeft / (24 * 60 * 60 * 1000))),
+                totalDays: totalDays,
+                end: new Date(end),
+                missing: false
+            };
+        }
+        function renderWorkerHomeCard() {
+            const photoUrl = currentUser.photo || 'data:image/svg+xml;utf8,<svg xmlns="http://w3.org" width="60" height="60"><rect width="60" height="60" fill="%23cbd5e1"/><text x="50%" y="55%" font-size="28" text-anchor="middle" fill="%23475569">👷</text></svg>';
+            const v = workerValidityInfo(currentUser);
+            const dateText = v.end ? v.end.toLocaleDateString('hi-IN') : 'सर्वर वैधता सेट होने की प्रतीक्षा';
+            const validityText = v.missing ? 'वैधता की तारीख उपलब्ध नहीं' : (v.expired ? '⚠️ आपकी वैधता समाप्त हो गई है' : `वैधता: ${v.totalDays} दिन | बाकी दिन: ${v.days} दिन`);
+
+            document.getElementById('workerHomeCard').innerHTML = `
+                    <div class="worker-id-card">
+      <div class="card-header-blue">
+        <div class="header-logo">🛠️</div>
+        <div class="header-text">
+          <h2>मजदूर साथी</h2>
+          <div class="sub-header">
+            <span>हर हाथ को काम</span>
+            <span class="id-pill">ID: ${currentUser.id}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-orange-strip"></div>
+
+      <div class="profile-avatar-wrapper">
+        <img src="${photoUrl}" alt="Worker Photo" class="profile-avatar" />
+      </div>
+
+      <div class="card-body">
+        <h1 class="worker-name">${currentUser.name}</h1>
+        
+        <div class="work-wage-pill">
+          काम: <strong>${currentUser.category}</strong> • दिहाड़ी: <strong>₹${currentUser.wage}/दिन</strong>
+        </div>
+
+        <p class="worker-location">
+          📍 ${currentUser.city} (PIN: ${currentUser.pin})
+        </p>
+
+        <div class="validity-banner ${v.expired ? 'validity-expired-box' : ''}">
+          <div class="validity-top">${validityText}</div>
+          <div class="validity-bottom">लास्ट डेट: ${dateText}</div>
+        </div>
+
+        <div class="status-toggle-group">
+          <button type="button" class="status-btn ${!currentUser.unavailable ? 'active-available' : ''}" onclick="if(currentUser.unavailable) toggleWorkerAvailability()">✓ उपलब्ध</button>
+          <button type="button" class="status-btn ${currentUser.unavailable ? 'active-unavailable' : ''}" onclick="if(!currentUser.unavailable) toggleWorkerAvailability()">✕ अनुपलब्ध</button>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:right; max-width:360px; margin:4px auto 0;">
+      <button type="button" onclick="downloadWorkerIdCard()" style="background:#1e40af; color:#ffffff; border:none; padding:5px 12px; border-radius:14px; font-size:11.5px; font-weight:600; cursor:pointer; box-shadow:0 2px 6px rgba(0,0,0,0.15);">📥 ID सेव करें</button>
+    </div>`;
+}
+
+function downloadWorkerIdCard() {
+  const c = document.createElement('canvas');
+  c.width = 720; c.height = 820;
+  const ctx = c.getContext('2d');
+  // बैकग्राउंड
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 720, 820);
+  // नीला हेडर
+  ctx.fillStyle = '#1e40af'; ctx.fillRect(0, 0, 720, 150);
+  ctx.fillStyle = '#ffffff'; ctx.font = 'bold 42px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('🛠️ मजदूर साथी', 360, 72);
+  ctx.font = '24px sans-serif';
+  ctx.fillText('हर हाथ को काम  |  ID: ' + (currentUser.id || ''), 360, 120);
+  // नारंगी पट्टी
+  ctx.fillStyle = '#f59e0b'; ctx.fillRect(0, 150, 720, 75);
+  // गोल अवतार घेरा
+  ctx.beginPath(); ctx.arc(360, 235, 82, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.lineWidth = 6; ctx.strokeStyle = '#1e40af'; ctx.stroke();
+  ctx.fillStyle = '#1e40af'; ctx.font = 'bold 64px sans-serif';
+  ctx.fillText('👷', 360, 258);
+  // नाम, काम और पता
+  ctx.fillStyle = '#111827'; ctx.font = 'bold 44px sans-serif';
+  ctx.fillText(currentUser.name || '', 360, 385);
+  ctx.fillStyle = '#374151'; ctx.font = 'bold 28px sans-serif';
+  ctx.fillText('काम: ' + (currentUser.category || '') + '  •  दिहाड़ी: ₹' + (currentUser.wage || 0) + '/दिन', 360, 450);
+  ctx.fillStyle = '#4b5563'; ctx.font = '26px sans-serif';
+  ctx.fillText('📍 ' + (currentUser.city || '') + ' (PIN: ' + (currentUser.pin || '') + ')', 360, 515);
+  // वैधता बॉक्स
+  const v = workerValidityInfo(currentUser);
+  const dTxt = v.end ? v.end.toLocaleDateString('hi-IN') : 'सेट होने की प्रतीक्षा';
+  ctx.fillStyle = v.expired ? '#fee2e2' : '#dcfce7';
+  ctx.fillRect(50, 565, 620, 110);
+  ctx.fillStyle = v.expired ? '#991b1b' : '#166534';
+  ctx.font = 'bold 25px sans-serif';
+  ctx.fillText(v.missing ? 'वैधता की तारीख उपलब्ध नहीं' : ('बाकी दिन: ' + v.daysLeft + ' दिन'), 360, 610);
+  ctx.font = '22px sans-serif';
+  ctx.fillText('लास्ट डेट: ' + dTxt, 360, 650);
+  // बॉर्डर और डाउनलोड
+  ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4; ctx.strokeRect(2, 2, 716, 816);
+   const imgData = c.toDataURL('image/png');
+  // 1. पहले सीधे डाउनलोड की कोशिश करें (Chrome/Browser के लिए)
+  try {
+    const link = document.createElement('a');
+    link.download = 'Mazdoor_ID_' + (currentUser.id || 'Card') + '.png';
+    link.href = imgData;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } catch (e) {}
+
+  // 2. QuickEdit Preview और WebView के लिए तुरंत कार्ड फोटो पॉप-अप दिखाएं
+  let oldBox = document.getElementById('idCardSavePopup');
+  if (oldBox) oldBox.remove();
+  const box = document.createElement('div');
+  box.id = 'idCardSavePopup';
+  box.style = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;';
+  box.innerHTML = `
+    <div style="background:#fff;padding:12px;border-radius:14px;max-width:340px;width:100%;text-align:center;">
+      <p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#1e3a8a;">फोटो पर उंगली दबाकर रखें (Hold) और "Download/Save" चुनें 👇</p>
+      <img src="${imgData}" style="width:100%;border-radius:10px;border:1px solid #cbd5e1;" />
+      <button type="button" onclick="document.getElementById('idCardSavePopup').remove()" style="margin-top:10px;background:#dc2626;color:#fff;border:none;padding:8px 20px;border-radius:20px;font-weight:700;cursor:pointer;">बंद करें ✕</button>
+    </div>`;
+  document.body.appendChild(box);
+}
+
+
+function toggleWorkerAvailability() {
+  if (workerValidityInfo(currentUser).expired) { alert('आपकी ID की वैधता समाप्त है। भुगतान सेक्शन से रिचार्ज करें।'); return; }
+  users = safeGet('ms_v4_users', users);
+  const idx = users.findIndex(u => u.phone === currentUser.phone);
+  if (idx >= 0) {
+    users[idx].unavailable = !users[idx].unavailable;
+    currentUser = users[idx];
+    safeSet('ms_v4_users', users);
+    safeSet('ms_v4_current_user', currentUser);
+    renderWorkerHomeCard();
+  }
+}
+function closeSearchResultsPage() {
+  const srp = document.getElementById('searchResultsPage');
+  const hs = document.getElementById('homeSection');
+  if (srp) { srp.classList.add('hidden'); srp.style.display = 'none'; }
+  if (hs) { hs.classList.remove('hidden'); hs.style.display = 'block'; }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+        // PIN entry uses Firebase Pin Code Directory only; no external PIN API.
+    async function searchWorkers() {
+            const pin = cleanDigits(document.getElementById('searchPin').value);
+            const cat = document.getElementById('searchCategory').value;
+            if (pin.length !== 6) {
+                alert("कृपया 6 अंकों का सही PIN Code दर्ज करें।");
+                return;
+            }
+            const pinInfo = document.getElementById('searchPinInfo');
+            let locHeader = '';
+            // Load the PIN directory record and show it in the results box below the search button.
+            const directoryInfo = await lookupPinLocation(pin);
+            if (directoryInfo && directoryInfo.valid && directoryInfo.text) {
+                locHeader = `<div class=\"card\" style=\"margin-bottom:12px;padding:12px;background:#ffeb3b;border:1px solid #000;color:#000;\"><strong>📍 PIN ${pin} का पता:</strong> ${directoryInfo.text}</div>`;
+            }
+            // PIN search does not depend on any external postal-location API.
+            if (pinInfo) { pinInfo.innerText = ''; pinInfo.style.display = 'none'; }
+
+            // Refresh the worker list directly from Firebase before searching, when connected.
+            try {
+                if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length) {
+                    const workerSnap = await firebase.database().ref('majdoor_sathi/v4_users').once('value');
+                    const remoteUsers = workerSnap.val();
+                    if (remoteUsers !== null) { users = normalizeUsers(remoteUsers); safeSet('ms_v4_users', users); }
+                }
+            } catch (firebaseSearchError) { console.warn('Firebase worker refresh failed; using cached list.', firebaseSearchError); }
+            users = normalizeUsers(safeGet('ms_v4_users', users));
+            // Firebase may store a list or a keyed object; normalize only for this search.
+            const searchUsers = Array.isArray(users) ? users : (users && typeof users === 'object' ? Object.values(users) : []);
+            const myPhone = currentUser ? cleanDigits(currentUser.phone) : '';
+            const matches = searchUsers.filter(u => u && u.role === 'worker' && !u.blocked && !u.unavailable && (!u.validityEnd || Number(u.validityEnd) > Date.now()) && cleanDigits(u.pin) === pin && (!cat || cat.toUpperCase() === 'ALL' || u.category === cat) && cleanDigits(u.phone) !== myPhone);
+            // Update the PIN-search status after the search has actually finished.
+            if (pinInfo) { pinInfo.innerText = ''; pinInfo.style.display = 'none'; }
+            const resArea = document.getElementById('searchResultsArea');
+                     const hs = document.getElementById('homeSection');
+            const srp = document.getElementById('searchResultsPage');
+            if (hs) { hs.classList.add('hidden'); hs.style.display = 'none'; }
+            if (srp) { srp.classList.remove('hidden'); srp.style.display = 'block'; }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                        if (matches.length === 0) {
+                resArea.innerHTML = locHeader + `<div class="card" style="text-align:center; color:#64748b;">इस PIN Code (${pin}) पर कोई मजदूर उपलब्ध नहीं है।</div>`;
+
+                return;
+            }
+                  resArea.innerHTML = locHeader + matches.map(w => {
+                   const photoUrl = (w.photo && w.photo.startsWith('data:image')) ? w.photo : 'data:image/svg+xml;utf8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2760%27 height=%2760%27%3E%3Crect width=%2760%27 height=%2760%27 rx=%2730%27 fill=%27%23dbeafe%27/%3E%3Ctext x=%2750%25%27 y=%2758%25%27 font-size=%2730%27 text-anchor=%27middle%27%3E%F0%9F%91%B7%3C/text%3E%3C/svg%3E';
+
+                return `
+                    <div class="worker-card">
+                        <div class="worker-top">
+                            <img src="${photoUrl}" class="worker-avatar" alt="Worker">
+                            <div>
+                            
+                                <h4 style="font-size: 17px; color: #0f172a;">${w.name}</h4>
+                                <p style="font-size: 13px; color: #334155;">${w.category} • <strong>₹${w.wage}/दिन</strong></p>
+                                <p style="font-size: 12px; color: #64748b; line-height:1.5;">📍 ${[w.village ? 'गाँव: '+w.village : (w.city ? 'गाँव/शहर: '+w.city : ''), w.post || w.postOffice || w.post_office ? 'पोस्ट: '+(w.post || w.postOffice || w.post_office) : '', w.district ? 'जिला: '+w.district : '', w.policeStation || w.police_station || w.thana ? 'थाना: '+(w.policeStation || w.police_station || w.thana) : ''].filter(Boolean).join(' • ')} • PIN: ${w.pin}</p>
+                            </div>
+                        </div>
+                        <div class="worker-actions">
+                            <a href="tel:${w.phone}" class="call-btn">📞 कॉल करें</a>
+                 ${(() => { const allB = safeGet('ms_v4_bookings', bookings) || []; const isAcc = allB.some(b => cleanDigits(b.workerPhone) === cleanDigits(w.phone) && b.status === 'accepted'); const isPen = allB.some(b => cleanDigits(b.workerPhone) === cleanDigits(w.phone) && b.status === 'pending'); if (isAcc) return `<button type="button" class="book-btn" disabled style="background:#ea580c; color:#ffffff; cursor:not-allowed; opacity:0.95;">🔒 बुक है</button>`; if (isPen) return `<button type="button" class="book-btn" disabled style="background:#d97706; color:#ffffff; cursor:not-allowed; opacity:0.95;">⏳ पेंडिंग रिक्वेस्ट</button>`; return `<button type="button" class="book-btn" onclick="sendBookingRequest('${w.phone}')">📅 बुक करें</button>`; })()}
+
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        async function lookupPinLocation(pin) {
+            try {
+                if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length) {
+                    const snap = await firebase.database().ref('majdoor_sathi/pinCodeDirectory/' + pin).once('value');
+                    const d = snap.val();
+                    if (d) {
+                        const offices = d.offices ? (Array.isArray(d.offices) ? d.offices : Object.values(d.offices)) : [];
+                        const names = offices.map(o => typeof o === 'string' ? o : (o.name || o.Name || Object.values(o || {}).find(v => typeof v === 'string' && /\b(SO|HO|BO)\b/.test(v)) || '')).filter(Boolean);
+                        const district = d.district || d.District || ''; const state = d.state || d.State || '';
+                        const city = [district,state].filter(Boolean).join(', ');
+                        return {valid:true,text:(names.slice(0,3).join(', ')+(city ? ' — '+city : '')),city:city || names.slice(0,2).join(', ')};
+                    }
+                }
+            } catch(e) { console.warn('Firebase PIN directory lookup failed',e); }
+            const fallback = (Array.isArray(users) ? users : Object.values(users || {})).find(u => cleanDigits(u.pin)===pin && u.city);
+            return fallback ? {valid:true,text:fallback.city,city:fallback.city} : {valid:false,text:''};
+        }
+        function attachDirectoryPinLookup(inputId, infoId, cityId) {
+            const input=document.getElementById(inputId); if(!input) return;
+            input.addEventListener('input',async function(){
+                const pin=cleanDigits(this.value), info=document.getElementById(infoId);
+                if(info) info.innerText=''; if(pin.length!==6)return;
+                if(info){info.style.color='#1b3b82';info.innerText='⏳ Firebase PIN डायरेक्टरी में खोज रहे हैं...';}
+                const result=await lookupPinLocation(pin);
+                if(info){info.style.color=result.valid?'#15803d':'#dc2626';info.innerText=result.valid?'✅ '+result.text:'❌ यह PIN Firebase डायरेक्टरी में नहीं मिला';}
+                if(result.valid && result.city && cityId) document.getElementById(cityId).value=result.city;
+            });
+        }
+        attachDirectoryPinLookup('regPin','regPinInfo','regCity');
+        attachDirectoryPinLookup('editPin','editPinInfo','editCity');
+
+        // Send Booking Request from Owner to Worker
+        function sendBookingRequest(workerPhone) {
+            users = normalizeUsers(safeGet('ms_v4_users', users));
+            bookings = safeGet('ms_v4_bookings', bookings);
+                    const already = bookings.find(b => cleanDigits(b.workerPhone) === cleanDigits(workerPhone) && (b.status === 'pending' || b.status === 'accepted'));
+            if (already) {
+                alert(already.status === 'accepted' ? "यह मज़दूर पहले से काम पर बुक है।" : "इस मज़दूर को पहले से एक पेंडिंग रिक्वेस्ट भेजी जा चुकी है।");
+                return;
+            }
+
+
+
+            const worker = users.find(u => u.phone === workerPhone);
+            if (!worker) return;
+
+            bookings.push({
+                id: 'BK-' + Date.now(),
+                ownerPhone: currentUser.phone,
+                ownerName: currentUser.name,
+                ownerCity: currentUser.city,
+                workerPhone: worker.phone,
+                workerName: worker.name,
+                workerId: worker.id,
+                workerCategory: worker.category,
+                workerWage: worker.wage,
+                status: 'pending',
+                attendance: []
+            });
+
+            safeSet('ms_v4_bookings', bookings);
+            alert(`${worker.name} को बुकिंग रिक्वेस्ट भेज दी गई है!`);
+        }
+
+        function updateBookingBadge() {
+            bookings = safeGet('ms_v4_bookings', bookings);
+            const badge = document.getElementById('bookingBadge');
+            if (!currentUser) return;
+            let count = 0;
+            if (currentUser.role === 'worker') {
+                count = bookings.filter(b => b.workerPhone === currentUser.phone && b.status === 'pending').length;
+            } else {
+                count = bookings.filter(b => b.ownerPhone === currentUser.phone && b.status === 'accepted').length;
+            }
+            if (count > 0) {
+                badge.innerText = count;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Profile Modal
+        function openProfileModal() {
+            const body = document.getElementById('profileModalBody');
+            body.innerHTML = `
+                <div style="line-height: 1.8; font-size: 15px;">
+                    <p><span class="worker-id-badge">प्रोफाइल ID: ${currentUser.id}</span></p>
+                    <p><strong>नाम:</strong> ${currentUser.name}</p>
+                    <p><strong>मोड:</strong> ${currentUser.role === 'owner' ? 'मालिक' : 'मजदूर'}</p>
+                    <p><strong>मोबाइल:</strong> ${currentUser.phone}</p>
+                    <p><strong>गांव/शहर:</strong> ${currentUser.city}</p>
+                    <p><strong>PIN Code:</strong> ${currentUser.pin}</p>
+                    ${currentUser.role === 'worker' ? `<p><strong>काम:</strong> ${currentUser.category}</p><p><strong>दिहाड़ी:</strong> ₹${currentUser.wage}/दिन</p>` : ''}
+                    ${currentUser.role === 'worker' ? `<button type="button" class="primary-btn" style="margin-top:12px;" onclick="openEditWorkerProfile()">✏️ एडिट प्रोफाइल</button>` : ''}
+                    ${currentUser.role === 'worker' ? `<button type="button" class="primary-btn" style="margin-top:8px; background:#0f766e;" onclick="openWorkerIdModal()">🪪 मेरी ID देखें</button>` : ''}
+
+                </div>
+            `;
+            document.getElementById('profileModal').classList.remove('hidden');
+        }
+        function openWorkerIdModal() {
+            closeModal('profileModal');
+            if (typeof renderWorkerHomeCard === 'function') renderWorkerHomeCard();
+            const m = document.getElementById('workerIdModal');
+            if (m) m.classList.remove('hidden');
+        }
+
+
+        // Worker profile editing preserves the existing worker ID and history.
+        let editWorkerPhotoBase64 = '';
+        function openEditWorkerProfile() {
+          if (!currentUser || currentUser.role !== 'worker') return;
+          document.getElementById('editName').value = currentUser.name || '';
+          document.getElementById('editPhone').value = currentUser.phone || '';
+          document.getElementById('editCity').value = currentUser.city || '';
+          document.getElementById('editPin').value = currentUser.pin || '';
+          const sel = document.getElementById('editCategory');
+          sel.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+          sel.value = currentUser.category || categories[0] || '';
+          document.getElementById('editWage').value = currentUser.wage || '';
+          editWorkerPhotoBase64 = '';
+          document.getElementById('editPhotoStatus').innerText = 'मौजूदा फोटो बनी रहेगी, नई फोटो चुनना वैकल्पिक है';
+          document.getElementById('editProfileModal').classList.remove('hidden');
+        }
+        function handleEditPhotoUpload(event) {
+          const file = event.target.files && event.target.files[0]; if (!file) return;
+          const reader = new FileReader(); reader.onload = function(e) {
+            const img = new Image(); img.onload = function() {
+              const canvas = document.createElement('canvas'); const maxW = 200; const scale = Math.min(1, maxW/img.width);
+              canvas.width = img.width*scale; canvas.height = img.height*scale;
+              canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+              editWorkerPhotoBase64 = canvas.toDataURL('image/jpeg',0.7);
+              document.getElementById('editPhotoStatus').innerText = '✅ नई फोटो चुनी गई';
+            }; img.src=e.target.result;
+          }; reader.readAsDataURL(file);
+        }
+        function saveEditedWorkerProfile() {
+            users = normalizeUsers(safeGet('ms_v4_users', users));
+          const name=cleanText(document.getElementById('editName').value), phone=cleanDigits(document.getElementById('editPhone').value), city=cleanText(document.getElementById('editCity').value), pin=cleanDigits(document.getElementById('editPin').value), category=document.getElementById('editCategory').value, wage=cleanDigits(document.getElementById('editWage').value);
+          if(!name||phone.length!==10||!city||pin.length!==6||!wage){alert('कृपया नाम, 10 अंकों का मोबाइल, गांव/शहर, 6 अंकों का PIN और दिहाड़ी सही भरें।');return;}
+          users=safeGet('ms_v4_users',users); bookings=safeGet('ms_v4_bookings',bookings);
+          const oldPhone=cleanDigits(currentUser.phone); const idx=(Array.isArray(users)?users:Object.values(users||{})).findIndex(u=>cleanDigits(u.phone)===oldPhone);
+          if(idx<0){alert('प्रोफाइल नहीं मिली।');return;}
+          if(phone!==oldPhone && users.some((u,i)=>i!==idx && cleanDigits(u.phone)===phone)){alert('यह मोबाइल नंबर पहले से किसी दूसरे रजिस्ट्रेशन में है।');return;}
+          const worker=users[idx]; worker.name=name;worker.phone=phone;worker.city=city;worker.pin=pin;worker.category=category;worker.wage=wage;if(editWorkerPhotoBase64)worker.photo=editWorkerPhotoBase64;
+          // Update matching phone references in booking history while preserving IDs and other details.
+          bookings.forEach(b=>{if(cleanDigits(b.workerPhone)===oldPhone)b.workerPhone=phone;if(cleanDigits(b.ownerPhone)===oldPhone)b.ownerPhone=phone;});
+          currentUser=worker; safeSet('ms_v4_users',users);safeSet('ms_v4_bookings',bookings);safeSet('ms_v4_current_user',currentUser);
+          closeModal('editProfileModal');closeModal('profileModal');renderWorkerHomeCard();alert('✅ प्रोफाइल अपडेट हो गई। आईडी कार्ड और रिकॉर्ड में नया मोबाइल नंबर अपडेट किया गया।');
+        }
+
+        // Bookings & Requests Modal (active bookings + history)
+        function disconnectBooking(bookingId) {
+            bookings = safeGet('ms_v4_bookings', bookings);
+            const bk = bookings.find(b => b.id === bookingId);
+            if (!bk || bk.status === 'disconnected') return;
+            if (!confirm('क्या आप इस बुकिंग को डिसकनेक्ट करके हिस्ट्री में भेजना चाहते हैं?')) return;
+            bk.status = 'disconnected';
+            bk.disconnectedAt = new Date().toISOString();
+            safeSet('ms_v4_bookings', bookings);
+            updateBookingBadge();
+            openBookingsModal();
+        }
+
+        function deleteBookingHistory(bookingId) {
+            bookings = safeGet('ms_v4_bookings', bookings);
+            const bk = bookings.find(b => b.id === bookingId);
+            if (!bk || bk.status !== 'disconnected') return;
+            if (!confirm('क्या आप इस बुकिंग हिस्ट्री को स्थायी रूप से डिलीट करना चाहते हैं?')) return;
+            bookings = bookings.filter(b => b.id !== bookingId);
+            safeSet('ms_v4_bookings', bookings);
+            updateBookingBadge();
+            openBookingsModal();
+        }
+
+             function openBookingsModal() {
+            if (currentUser && currentUser.role === 'owner') {
+                workerBookingTab = 'mazdoor';
+            }
+            renderWorkerBookingsV2();
+        }
+
+ 
+        let workerBookingTab = 'maalik';
+        function switchWorkerBookingTab(tab) {
+            workerBookingTab = tab;
+            renderWorkerBookingsV2();
+        }
+        function toggleHisabFolder(id) {
+            const el = document.getElementById(id);
+            const arr = document.getElementById(id + '_arr');
+            if (!el) return;
+            const isHidden = el.style.display === 'none' || !el.style.display;
+            el.style.display = isHidden ? 'block' : 'none';
+            if (arr) arr.innerText = isHidden ? '▲ बंद करें' : '▼ क्लिक करें';
+        }
+              function toggleHiredWorkerDay(bookingId, dateStr) {
+            const now = new Date();
+            const todayStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+            if (dateStr !== todayStr) {
+                alert('⚠️ केवल आज की तारीख पर ही हाज़िरी लगाई जा सकती है। पुरानी या आगे की तारीख लॉक है।');
+                return;
+            }
+            bookings = safeGet('ms_v4_bookings', bookings);
+            const bk = bookings.find(b => b.id === bookingId);
+            if (!bk) return;
+            if (!Array.isArray(bk.attendance)) bk.attendance = [];
+            if (bk.attendance.includes(dateStr)) return;
+            bk.attendance.push(dateStr);
+            safeSet('ms_v4_bookings', bookings);
+            renderWorkerBookingsV2();
+        }
+
+        function addHiredWorkerPayment(bookingId) {
+            const inp = document.getElementById('payInp_' + bookingId);
+            const amt = inp ? parseInt(cleanDigits(inp.value), 10) : 0;
+            if (!amt || amt <= 0) { alert('कृपया सही रुपये राशि दर्ज करें।'); return; }
+            bookings = safeGet('ms_v4_bookings', bookings);
+            const bk = bookings.find(b => b.id === bookingId);
+            if (!bk) return;
+            if (!Array.isArray(bk.payments)) bk.payments = [];
+            const now = new Date();
+            const dStr = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+            bk.payments.push({ date: dStr, amount: amt });
+            safeSet('ms_v4_bookings', bookings);
+            renderWorkerBookingsV2();
+        }
+        function formatHindiDate(dateStr) {
+            const parts = String(dateStr || '').split('-');
+            if (parts.length !== 3) return dateStr;
+            const months = ["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+            const mIdx = parseInt(parts[1], 10) - 1;
+            return `${parts[2]} ${months[mIdx] || parts[1]} ${parts[0]}`;
+        }
+        function renderWorkerBookingsV2() {
+            bookings = safeGet('ms_v4_bookings', bookings);
+            const body = document.getElementById('bookingsModalBody');
+            const title = document.getElementById('bookingsModalTitle');
+            const myPhone = cleanDigits(currentUser.phone);
+            if (title) title.innerText = '📅 मेरी बुकिंग और हिसाब';
+
+            const asWorkerList = bookings.filter(b => cleanDigits(b.workerPhone) === myPhone);
+            const asOwnerList = bookings.filter(b => cleanDigits(b.ownerPhone) === myPhone);
+            const list = workerBookingTab === 'maalik' ? asWorkerList : asOwnerList;
+            const activeList = list.filter(b => b.status === 'pending' || b.status === 'accepted');
+            const historyList = list.filter(b => b.status === 'disconnected');
+
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const monthNames = ["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+
+                        const isWorkerUser = currentUser && currentUser.role === 'worker';
+            let html = isWorkerUser ? `
+            <div style="display:flex; background:#e2e8f0; border-radius:25px; padding:4px; margin-bottom:14px; gap:4px;">
+                <button type="button" onclick="switchWorkerBookingTab('maalik')" style="flex:1; border:none; padding:9px 8px; border-radius:22px; font-size:13px; font-weight:700; cursor:pointer; background:${workerBookingTab==='maalik'?'#1d4ed8':'transparent'}; color:${workerBookingTab==='maalik'?'#fff':'#334155'};">🏠 मेरा मालिक</button>
+                <button type="button" onclick="switchWorkerBookingTab('mazdoor')" style="flex:1; border:none; padding:9px 8px; border-radius:22px; font-size:13px; font-weight:700; cursor:pointer; background:${workerBookingTab==='mazdoor'?'#1d4ed8':'transparent'}; color:${workerBookingTab==='mazdoor'?'#fff':'#334155'};">👷 मेरा मजदूर</button>
+            </div>` : '';
+
+            if (!activeList.length) {
+                html += `<div style="text-align:center; padding:18px 10px; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:12px; color:#64748b; font-size:13.5px; margin-bottom:14px;">${workerBookingTab==='maalik' ? 'कोई मालिक नहीं जुड़ा है' : 'कोई मजदूर नहीं जुड़ा है'}</div>`;
+            } else {
+                html += activeList.map(bk => {
+                    const isAccepted = bk.status === 'accepted';
+                    const att = Array.isArray(bk.attendance) ? bk.attendance : [];
+                    const pays = Array.isArray(bk.payments) ? bk.payments : [];
+                    const wage = parseInt(bk.workerWage, 10) || 0;
+                    const totalDays = att.length;
+                    const totalEarned = totalDays * wage;
+                    const totalPaid = pays.reduce((s, p) => s + (parseInt(p.amount, 10) || 0), 0);
+                    const personLabel = workerBookingTab === 'maalik' ? 'मेरा मालिक' : 'मेरा मजदूर';
+                    const personName = workerBookingTab === 'maalik' ? (bk.ownerName || 'मालिक') : `${bk.workerName || 'मजदूर'}${bk.workerCategory ? ' (' + bk.workerCategory + ')' : ''}`;
+
+                                        const toggleBtn = !isAccepted
+                        ? (workerBookingTab === 'maalik'
+                            ? `<div style="display:flex; align-items:center; gap:6px;"><button type="button" onclick="acceptBooking('${bk.id}')" style="background:#16a34a; color:#fff; border:none; padding:6px 12px; border-radius:20px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">✓ स्वीकार करें</button><button type="button" onclick="rejectPendingBooking('${bk.id}')" title="अस्वीकार करें" style="background:#dc2626; color:#fff; border:none; width:28px; height:28px; border-radius:50%; font-size:13px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">✕</button></div>`
+                            : `<div style="display:flex; align-items:center; gap:6px;"><span style="background:#fef3c7; color:#b45309; border:1px solid #f59e0b; padding:5px 10px; border-radius:20px; font-size:11.5px; font-weight:700; white-space:nowrap;">⏳ पेंडिंग रिक्वेस्ट</span><button type="button" onclick="rejectPendingBooking('${bk.id}')" title="रिक्वेस्ट रद्द करें" style="background:#dc2626; color:#fff; border:none; width:26px; height:26px; border-radius:50%; font-size:12px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">✕</button></div>`)
+                        : `<button type="button" onclick="disconnectBooking('${bk.id}')" style="background:#dc2626; color:#fff; border:none; padding:6px 12px; border-radius:20px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap;">• Disconnect</button>`;
+                    if (!window.rejectPendingBooking) {
+                        window.rejectPendingBooking = function(bookingId) {
+                            if (!confirm('क्या आप इस पेंडिंग रिक्वेस्ट को रद्द/अस्वीकार करना चाहते हैं?')) return;
+                            bookings = safeGet('ms_v4_bookings', bookings).filter(b => b.id !== bookingId);
+                            safeSet('ms_v4_bookings', bookings);
+                            renderWorkerBookingsV2();
+                        };
+                    }
+
+
+                    let calSection = '';
+                    if (isAccepted) {
+                        let circles = '';
+                     const todayDate = now.getDate();
+                        for (let d = 1; d <= daysInMonth; d++) {
+                            const dStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                            const marked = att.includes(dStr);
+                            const isToday = (d === todayDate);
+                            const canMark = (workerBookingTab === 'mazdoor' && isToday && !marked);
+                            const clickAttr = canMark ? `onclick="toggleHiredWorkerDay('${bk.id}','${dStr}')"` : '';
+                            const bg = marked ? (workerBookingTab === 'maalik' ? '#dcfce7' : '#2563eb') : (canMark ? '#eff6ff' : '#f1f5f9');
+                            const col = marked ? (workerBookingTab === 'maalik' ? '#15803d' : '#ffffff') : (canMark ? '#1d4ed8' : '#94a3b8');
+                            const bdr = marked ? (workerBookingTab === 'maalik' ? '1.5px solid #16a34a' : '1.5px solid #1d4ed8') : (canMark ? '1.5px dashed #2563eb' : '1px solid #e2e8f0');
+                            circles += `<div ${clickAttr} style="width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:700; background:${bg}; color:${col}; border:${bdr}; margin:auto; cursor:${canMark?'pointer':'not-allowed'};">${d}${marked?'✓':''}</div>`;
+                        }
+
+                        if (workerBookingTab === 'maalik') {
+                            calSection = `
+                            <div style="margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span style="font-size:12.5px; font-weight:700; color:#334155;">मेरी हाज़िरी (${monthNames[month]})</span>
+                                    <span style="font-size:11.5px; font-weight:700; color:#15803d;">₹${wage}/दिन</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:12px;">${circles}</div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:8px 10px; margin-top:8px; font-size:12.5px;">
+                                    <span style="color:#475569;">कुल दिहाड़ी / काम:</span>
+                                    <strong style="color:#0f172a;">${totalDays} दिन (₹${totalEarned})</strong>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:8px 10px; margin-top:6px; font-size:12.5px;">
+                                    <span style="color:#475569;">कुल भुगतान:</span>
+                                    <strong style="color:#15803d;">₹${totalPaid} प्राप्त</strong>
+                                </div>
+                            </div>`;
+                        } else {
+                            calSection = `
+                            <div style="margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                                    <span style="font-size:12px; font-weight:700; color:#334155;">हाज़िरी दर्ज (तारीख पर टैप करें)</span>
+                                    <span style="background:#dbeafe; color:#1d4ed8; padding:2px 8px; border-radius:10px; font-size:11.5px; font-weight:700;">${totalDays} दिन • ₹${totalEarned}</span>
+                                </div>
+                                <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:6px; background:#f8fafc; padding:8px; border-radius:12px;">${circles}</div>
+                                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:8px; margin-top:8px;">
+                                    <div style="font-size:12px; font-weight:700; color:#334155; margin-bottom:6px;">${bk.workerName} को भुगतान (कुल दिया: ₹${totalPaid})</div>
+                                    <div style="display:flex; gap:6px; align-items:center;">
+                                        <input type="number" id="payInp_${bk.id}" placeholder="रुपये राशि (₹)" style="flex:1; margin:0; padding:8px; font-size:13px; border-radius:8px;">
+                                        <button type="button" onclick="addHiredWorkerPayment('${bk.id}')" style="background:#1d4ed8; color:#fff; border:none; padding:8px 12px; border-radius:8px; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap;">दर्ज करें</button>
+                                    </div>
+                                </div>
+                            </div>`;
+                        }
+                    }
+
+                    return `
+                    <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:14px; padding:12px; margin-bottom:12px; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                            <div>
+                                <div style="font-size:11px; color:#64748b; font-weight:600;">${personLabel}</div>
+                                <div style="font-size:15px; font-weight:800; color:#0f172a;">${personName}</div>
+                            </div>
+                            ${toggleBtn}
+                        </div>
+                        ${calSection}
+                    </div>`;
+                }).join('');
+            }
+
+            const folderBodyId = 'hisabFolder_' + workerBookingTab;
+            let folderItemsHTML = '';
+            if (!historyList.length) {
+                folderItemsHTML = `<p style="font-size:12.5px; color:#64748b; text-align:center; padding:10px 0;">अभी कोई पुराना हिसाब रिकॉर्ड नहीं है।</p>`;
+            } else {
+                folderItemsHTML = historyList.map(bk => {
+                    const att = Array.isArray(bk.attendance) ? bk.attendance : [];
+                    const pays = Array.isArray(bk.payments) ? bk.payments : [];
+                    const wage = parseInt(bk.workerWage, 10) || 0;
+                    const totalDays = att.length;
+                    const totalPaid = pays.reduce((s, p) => s + (parseInt(p.amount, 10) || 0), 0);
+                    const pName = workerBookingTab === 'maalik' ? (bk.ownerName || 'मालिक') : (bk.workerName || 'मजदूर');
+
+                    const attRows = att.length
+                        ? att.map(d => `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 8px; border-bottom:1px solid #e2e8f0; font-size:12.5px;"><span>${formatHindiDate(d)}</span><span style="width:20px; height:20px; border-radius:50%; background:#16a34a; color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:700;">✓</span></div>`).join('')
+                        : `<div style="padding:6px 8px; font-size:12px; color:#64748b;">कोई हाज़िरी दर्ज नहीं</div>`;
+
+                    const payRows = pays.length
+                        ? pays.map(p => `<div style="display:flex; justify-content:space-between; align-items:center; padding:6px 8px; border-bottom:1px solid #e2e8f0; font-size:12.5px;"><span>${formatHindiDate(p.date)}</span><strong style="color:#15803d;">₹${p.amount}</strong></div>`).join('')
+                        : `<div style="padding:6px 8px; font-size:12px; color:#64748b;">कोई भुगतान दर्ज नहीं</div>`;
+
+                    return `
+                    <div style="background:#ffffff; border:1px solid #cbd5e1; border-radius:12px; padding:10px; margin-top:10px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:6px; border-bottom:1px solid #e2e8f0; margin-bottom:8px;">
+                            <strong style="font-size:13.5px; color:#0f172a;">${workerBookingTab==='maalik'?'मालिक':'मजदूर'}: ${pName}</strong>
+                            <span style="font-size:11.5px; color:#64748b;">₹${wage}/दिन</span>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; background:#f1f5f9; padding:6px 8px; border-radius:8px; margin-bottom:8px; font-size:12px; font-weight:700;">
+                            <span style="color:#1e3a8a;">कुल काम: ${totalDays} दिन</span>
+                            <span style="color:#15803d;">भुगतान: ₹${totalPaid}</span>
+                        </div>
+                        <div style="font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">📅 दैनिक हाज़िरी रिकॉर्ड</div>
+                        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:8px;">${attRows}</div>
+                        <div style="font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">💰 भुगतान का इतिहास</div>
+                        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:8px;">${payRows}</div>
+                        <div style="text-align:right;">
+                            <button type="button" onclick="deleteBookingHistory('${bk.id}')" style="background:transparent; border:none; color:#dc2626; font-size:12px; font-weight:700; cursor:pointer; display:inline-flex; flex-direction:column; align-items:center;">
+                                <span style="font-size:16px;">🗑️</span>
+                                <span>मिटाएं</span>
+                            </button>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            html += `
+            <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:10px 12px; margin-top:6px;">
+                <div onclick="toggleHisabFolder('${folderBodyId}')" style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;">
+                    <span style="font-size:13.5px; font-weight:700; color:#0f172a;">📁 हिसाब फ़ोल्डर (${historyList.length})</span>
+                    <span id="${folderBodyId}_arr" style="font-size:12px; font-weight:700; color:#1d4ed8;">▼ क्लिक करें</span>
+                </div>
+                <div id="${folderBodyId}" style="display:none; margin-top:8px;">${folderItemsHTML}</div>
+            </div>`;
+
+            body.innerHTML = html;
+            document.getElementById('bookingsModal').classList.remove('hidden');
+        }
+
+        function acceptBooking(bookingId) {
+            bookings = safeGet('ms_v4_bookings', bookings);
+            const bk = bookings.find(b => b.id === bookingId);
+            if (bk) {
+                bk.status = 'accepted';
+                if (!Array.isArray(bk.attendance)) bk.attendance = [];
+                safeSet('ms_v4_bookings', bookings);
+                updateBookingBadge();
+                openBookingsModal();
+                // After accepting, open the attendance calendar directly.
+                      if (currentUser.role !== 'worker') openAttendanceCalendar(bookingId); 
+            }
+        }
+
+        // Strict Present-Day Only Attendance Calendar
+        function openAttendanceCalendar(bookingId) {
+            bookings = safeGet('ms_v4_bookings', bookings);
+            const bk = bookings.find(b => b.id === bookingId);
+            if (!bk) return;
+
+            if (!Array.isArray(bk.attendance)) bk.attendance = [];
+            document.getElementById('calWorkerTitle').innerText = `मजदूर: ${bk.workerName} (${bk.workerCategory}) | ₹${bk.workerWage}/दिन`;
+
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const todayDate = now.getDate();
+            const todayStr = `${year}-${String(month+1).padStart(2,'0')}-${String(todayDate).padStart(2,'0')}`;
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const monthNames = ["जनवरी", "फरवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
+
+            let html = `<div style="text-align:center; font-weight:700; color:#1e3a8a; margin-bottom:6px;">${monthNames[month]} ${year}</div>`;
+            html += `<div class="cal-grid">
+                <div class="cal-day-name">रवि</div><div class="cal-day-name">सोम</div><div class="cal-day-name">मंगल</div>
+                <div class="cal-day-name">बुध</div><div class="cal-day-name">गुरु</div><div class="cal-day-name">शुक्र</div><div class="cal-day-name">शनि</div>
+            `;
+
+            for (let i = 0; i < firstDay; i++) {
+                html += `<div></div>`;
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                const isMarked = (bk.attendance || []).includes(dateStr);
+                const isToday = (d === todayDate);
+
+                let cls = 'cal-cell';
+                let onclickAttr = '';
+                if (isMarked) {
+                    cls += ' present';
+                } else if (isToday && currentUser.role === 'owner') {
+                    cls += ' today';
+                    onclickAttr = `onclick="markTodayAttendance('${bk.id}', '${todayStr}')"`;
+                }
+
+                html += `<div class="${cls}" ${onclickAttr}>${d}${isMarked ? ' ✓' : ''}</div>`;
+            }
+            html += `</div>`;
+
+            if (currentUser.role === 'owner') {
+                html += `<p style="font-size:11px; color:#64748b; margin-top:8px; text-align:center;">* केवल आज की तारीख (${todayDate} ${monthNames[month]}) पर ही टिक लगाया जा सकता है। पुरानी या आगे की तारीख लॉक है।</p>`;
+            }
+
+            document.getElementById('calendarContainer').innerHTML = html;
+            const totalDays = (bk.attendance || []).length;
+            const totalPay = totalDays * (parseInt(bk.workerWage) || 0);
+            document.getElementById('calendarSummary').innerHTML = `कुल काम: ${totalDays} दिन (कुल राशि: ₹${totalPay})`;
+
+            document.getElementById('calendarModal').classList.remove('hidden');
+        }
+
+        function markTodayAttendance(bookingId, todayStr) {
+            bookings = safeGet('ms_v4_bookings', bookings);
+            const bk = bookings.find(b => b.id === bookingId);
+            if (!bk) return;
+
+            if (!Array.isArray(bk.attendance)) bk.attendance = [];
+            if (!bk.attendance.includes(todayStr)) {
+                bk.attendance.push(todayStr);
+                safeSet('ms_v4_bookings', bookings);
+                openAttendanceCalendar(bookingId);
+                openBookingsModal();
+            }
+        }
+
+        // Secret 5-Tap Header Flash & Admin Panel
+        let tapCount = 0;
+        let tapTimer = null;
+        function handleHeaderTap(e) {
+            if (e.target.id === 'langBtn') return;
+            tapCount++;
+            clearTimeout(tapTimer);
+            tapTimer = setTimeout(() => { tapCount = 0; }, 2200);
+
+            if (tapCount === 5) {
+                tapCount = 0;
+                if (!currentUser || cleanDigits(currentUser.phone).slice(-10) !== '8009611866') return;
+
+                document.getElementById('adminPinInput').value = '';
+                document.getElementById('adminLoginView').classList.remove('hidden');
+                document.getElementById('adminDashboardView').classList.add('hidden');
+                document.getElementById('adminModal').classList.remove('hidden');
+            }
+        }
+
+        function unlockAdmin() {
+            const entered = cleanDigits(document.getElementById('adminPinInput').value);
+            adminPin = safeGet('ms_v4_admin_pin', '1234');
+            if (entered === String(adminPin)) {
+                document.getElementById('adminLoginView').classList.add('hidden');
+                document.getElementById('adminDashboardView').classList.remove('hidden');
+                switchAdminTab('workers');
+            } else {
+                alert("गलत एडमिन PIN!");
+            }
+        }
+
+        function switchAdminTab(tab) {
+            ['workers', 'cats', 'pay', 'pin', 'help', 'notify'].forEach(t => {
+                document.getElementById('atab-' + t).classList.toggle('active', t === tab);
+                document.getElementById('apanel-' + t).classList.toggle('hidden', t !== tab);
+            });
+            if (tab === 'workers') renderAdminWorkers();
+            if (tab === 'cats') renderAdminCategories();
+            if (tab === 'pay') renderAdminPayment();
+              if (tab === 'help') renderAdminHelp();
+                if (tab === 'notify') renderAdminNotif();
+
+        }
+       function renderAdminNotif() {
+  document.getElementById('adminNotifPhone').value = '';
+  document.getElementById('adminNotifText').value = '';
+}
+
+function saveAdminNotif() {
+  const phoneRaw = document.getElementById('adminNotifPhone').value.trim();
+  const targetPhone = cleanDigits(phoneRaw).slice(-10);
+  const msg = document.getElementById('adminNotifText').value.trim();
+  if (!msg) { alert("कृपया पहले कोई सूचना या संदेश लिखें।"); return; }
+  if (phoneRaw && targetPhone.length !== 10) {
+    alert("⚠️ कृपया सही 10 अंकों का मोबाइल नंबर डालें, या सबके लिए बॉक्स को खाली छोड़ दें।");
+    return;
+  }
+  const now = new Date().toLocaleString('hi-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const newItem = [{ id: Date.now(), text: msg, time: now, targetPhone: targetPhone || '' }];
+  safeSet('ms_v4_global_notif_list', newItem);
+  document.getElementById('adminNotifPhone').value = '';
+  document.getElementById('adminNotifText').value = '';
+  updateNotifBell();
+  if (targetPhone) {
+    alert(`✅ निजी सूचना केवल मोबाइल नंबर ${targetPhone} पर भेज दी गई है!`);
+  } else {
+    alert("✅ नई सूचना सभी मालिकों और मज़दूरों को भेज दी गई है!");
+  }
+}
+
+function clearAdminNotif() {
+  safeSet('ms_v4_global_notif_list', [{ id: 0, text: '', time: '', targetPhone: '' }]);
+  document.getElementById('adminNotifPhone').value = '';
+  document.getElementById('adminNotifText').value = '';
+  updateNotifBell();
+  alert("🗑️ सूचना हटा दी गई है।");
+}
+
+function isNotifForCurrentUser(item) {
+  if (!item || !item.text) return false;
+  if (!item.targetPhone) return true;
+  if (!currentUser || !currentUser.phone) return false;
+  return cleanDigits(currentUser.phone).slice(-10) === String(item.targetPhone);
+}
+
+function updateNotifBell() {
+  const list = safeGet('ms_v4_global_notif_list', []);
+  const dot = document.getElementById('notifDot');
+  if (dot) {
+    const lastSeenId = Number(localStorage.getItem('ms_v4_last_seen_notif') || 0);
+    const item = (Array.isArray(list) && list.length > 0) ? list[0] : null;
+    if (isNotifForCurrentUser(item) && Number(item.id) > lastSeenId) {
+      dot.classList.remove('hidden');
+    } else {
+      dot.classList.add('hidden');
+    }
+  }
+}
+
+function openNotifModal() {
+  const list = safeGet('ms_v4_global_notif_list', []);
+  const body = document.getElementById('notifModalBody');
+  const lastSeenId = Number(localStorage.getItem('ms_v4_last_seen_notif') || 0);
+  const item = (Array.isArray(list) && list.length > 0) ? list[0] : null;
+
+  if (isNotifForCurrentUser(item) && Number(item.id) > lastSeenId) {
+    localStorage.setItem('ms_v4_last_seen_notif', String(item.id));
+    updateNotifBell();
+    const badge = item.targetPhone ? `<span style="background:#fef3c7; color:#92400e; padding:1px 6px; border-radius:4px; font-size:10px; font-weight:bold; margin-left:6px;">🔒 निजी संदेश</span>` : '';
+    body.innerHTML = `<div style="background:#ffffff; border:1px solid #cbd5e1; border-left:4px solid #0f766e; padding:6px 10px; border-radius:6px; margin-bottom:6px; line-height:1.3;"><div style="font-size:10px; color:#64748b; margin-bottom:2px;">🕒 ${item.time}${badge}</div><div style="font-size:13px; color:#1e293b; white-space:pre-line;">${item.text}</div></div>`;
+  } else {
+    body.innerHTML = `<div style="color:#64748b; text-align:center; padding:8px;">अभी कोई नई सूचना या ऑफर उपलब्ध नहीं है।</div>`;
+  }
+  document.getElementById('notifModal').classList.remove('hidden');
+}
+
+setInterval(updateNotifBell, 3000);
+function renderAdminHelp() {
+  const num = safeGet('ms_v4_help_phone', '8009611866');
+  document.getElementById('adminHelpPhoneInput').value = num || '';
+}
+
+function saveHelpPhone() {
+  const num = cleanDigits(document.getElementById('adminHelpPhoneInput').value);
+  if (num.length !== 10) {
+    alert("कृपया 10 अंकों का सही मोबाइल नंबर दर्ज करें।");
+    return;
+  }
+  safeSet('ms_v4_help_phone', num);
+  alert("मदद नंबर सेव हो गया: " + num);
+}
+
+function removeHelpPhone() {
+  safeSet('ms_v4_help_phone', '');
+  document.getElementById('adminHelpPhoneInput').value = '';
+  alert("मदद नंबर हटा दिया गया है!");
+}
+
+function showPaymentComingSoon() {
+  alert(isEnglish ? "Renewal payment option will be set up later." : "रिन्यूवल भुगतान का विकल्प बाद में जोड़ा जाएगा।");
+}
+
+function openHelpModal() {
+  const num = safeGet('ms_v4_help_phone', '8009611866');
+  const body = document.getElementById('helpModalBody');
+  if (!num) {
+    body.innerHTML = `<p style="color:#64748b;font-size:14px;">अभी कोई मदद नंबर उपलब्ध नहीं है।</p>`;
+  } else {
+    body.innerHTML = `
+      <p style="font-size:15px;color:#1e293b;margin-bottom:14px;">सहायता के लिए संपर्क करें: <strong>${num}</strong></p>
+      <a href="https://wa.me/${num}?text=Namaste%20Mazdoor%20Saathi%20Help" target="_blank" class="primary-btn" style="background:#16a34a;text-decoration:none;display:block;margin-bottom:10px;">💬 WhatsApp पर चैट करें</a>
+      <a href="tel:${num}" class="primary-btn" style="background:#0f766e;text-decoration:none;display:block;">📞 सीधे कॉल करें (${num})</a>
+    `;
+  }
+  document.getElementById('helpModal').classList.remove('hidden');
+}
+        // Admin Tab 1: Worker Block / Unblock & Delete Only
+        function renderAdminWorkers() {
+            users = normalizeUsers(safeGet('ms_v4_users', users));
+            users = normalizeUsers(safeGet('ms_v4_users', users));
+            const workersList = users.filter(u => u.role === 'worker');
+            const container = document.getElementById('adminWorkersList');
+            if (workersList.length === 0) {
+                container.innerHTML = "<p style='color:#64748b; text-align:center;'>कोई रजिस्टर्ड मजदूर नहीं है।</p>";
+                return;
+            }
+            container.innerHTML = `<div style="background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af; padding:8px 12px; border-radius:8px; font-weight:bold; margin-bottom:10px; font-size:14px;">👷 कुल रजिस्टर्ड मज़दूर: ${workersList.length}</div>` + 
+workersList.map(w => { const v = typeof workerValidityInfo === 'function' ? workerValidityInfo(w) : null; const vDate = (v && v.end) ? v.end.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : ''; const vBadge = (!v || v.missing) ? '<div style="font-size:11px; color:#64748b; margin-top:3px;">⏳ वैधता तारीख उपलब्ध नहीं</div>' : v.expired ? `<div style="font-size:11px; color:#dc2626; font-weight:bold; margin-top:3px;">❌ ID समाप्त हो चुकी है (${vDate})</div>` : v.days <= 7 ? `<div style="font-size:11px; color:#d97706; font-weight:bold; margin-top:3px;">⚠️ केवल ${v.days} दिन बाकी! (समाप्ति: ${vDate})</div>` : `<div style="font-size:11px; color:#059669; font-weight:bold; margin-top:3px;">🟢 ${v.days} दिन बाकी (समाप्ति: ${vDate})</div>`; return `
+                <div style="border:1px solid #e2e8f0; padding:10px; border-radius:8px; margin-bottom:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <strong>${w.name}</strong> (${w.id})<br>
+                            <small style="color:#475569;">${w.category} • ${w.phone} • PIN: ${w.pin}</small>
+                                              ${vBadge}
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:6px; margin-top:8px;">
+                        <button type="button" onclick="toggleBlockWorker('${w.phone}')" style="flex:1; padding:6px; border:none; border-radius:6px; color:white; font-weight:700; background:${w.blocked ? '#16a34a' : '#f59e0b'};">
+                            ${w.blocked ? '✅ अनब्लॉक करें' : '🚫 ब्लॉक करें'}
+                        </button>
+                        <button type="button" onclick="deleteWorker('${w.phone}')" style="flex:1; padding:6px; border:none; border-radius:6px; color:white; font-weight:700; background:#dc2626;">
+                            🗑️ डिलीट करें
+                        </button>
+                    </div>
+                </div>
+            `;}).join('');
+        }
+
+        function toggleBlockWorker(phone) {
+            users = normalizeUsers(safeGet('ms_v4_users', users));
+            const w = users.find(u => u.phone === phone);
+            if (w) {
+                w.blocked = !w.blocked;
+                safeSet('ms_v4_users', users);
+                renderAdminWorkers();
+            }
+        }
+
+        function deleteWorker(phone) {
+            if (!confirm("क्या आप इस मजदूर को हमेशा के लिए डिलीट करना चाहते हैं?")) return;
+            users = safeGet('ms_v4_users', users).filter(u => u.phone !== phone);
+            safeSet('ms_v4_users', users);
+            renderAdminWorkers();
+        }
+
+        // Admin Tab 2: Categories
+        function renderAdminCategories() {
+            const list = document.getElementById('adminCatsList');
+            list.innerHTML = categories.map((c, idx) => `
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:8px; border-bottom:1px solid #e2e8f0;">
+                    <span>${c}</span>
+                    <button type="button" onclick="deleteCategory(${idx})" style="background:#dc2626; color:white; border:none; padding:4px 10px; border-radius:6px; font-size:12px;">हटाएं</button>
+                </div>
+            `).join('');
+        }
+
+        function addCategory() {
+            const val = cleanText(document.getElementById('newCatInput').value);
+            if (!val) return;
+            categories.push(val);
+            safeSet('ms_v4_categories', categories);
+            document.getElementById('newCatInput').value = '';
+            populateCategoryDropdowns();
+            renderAdminCategories();
+        }
+
+        function deleteCategory(idx) {
+            categories.splice(idx, 1);
+            safeSet('ms_v4_categories', categories);
+            populateCategoryDropdowns();
+            renderAdminCategories();
+        }
+                // Admin Tab 3: Payment QR & UPI
+        function renderAdminPayment() {
+            paymentConfig = safeGet('ms_v4_payment', { enabled: 'off', amount: '50', upi: '', qr: '' });
+            const enSel = document.getElementById('adminPayEnabled');
+            const amtInp = document.getElementById('adminPayAmount');
+            const upiInp = document.getElementById('adminUpiInput');
+            if (enSel) enSel.value = paymentConfig.enabled || 'off';
+            if (amtInp) amtInp.value = paymentConfig.amount || '50';
+            if (upiInp) upiInp.value = paymentConfig.upi || '';
+            showQrPreview();
+        }
+
+        function showQrPreview() {
+            const preview = document.getElementById('adminQrPreview');
+            if (!preview) return;
+            if (paymentConfig.qr) {
+                preview.innerHTML = `<img src="${paymentConfig.qr}" style="max-width:160px; border:2px solid #0f766e; border-radius:8px; padding:4px; background:#fff;">`;
+            } else {
+                preview.innerHTML = `<p style="font-size:12px; color:#64748b;">कोई QR कोड अपलोड नहीं है</p>`;
+            }
+        }
+
+        function uploadAdminQR(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxSize = 400;
+                    let w = img.width, h = img.height;
+                    if (w > h && w > maxSize) { h *= maxSize / w; w = maxSize; }
+                    else if (h > maxSize) { w *= maxSize / h; h = maxSize; }
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    paymentConfig.qr = canvas.toDataURL('image/jpeg', 0.8);
+                    showQrPreview();
+                    event.target.value = '';
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function savePaymentSettings() {
+            paymentConfig.enabled = document.getElementById('adminPayEnabled').value;
+            paymentConfig.amount = cleanDigits(document.getElementById('adminPayAmount').value) || '50';
+            paymentConfig.upi = cleanText(document.getElementById('adminUpiInput').value);
+            safeSet('ms_v4_payment', paymentConfig);
+            alert("पेमेंट सेटिंग और QR कोड सेव हो गया!");
+        }
+
+        function renderRegPaymentBox() {}
+
+        // Admin Tab 4: Change PIN
+        function changeAdminPin() {
+            const newPin = cleanDigits(document.getElementById('newAdminPin').value);
+            if (newPin.length < 4) {
+                alert("नया PIN कम से कम 4 अंकों का रखें।");
+                return;
+            }
+            adminPin = newPin;
+            safeSet('ms_v4_admin_pin', adminPin);
+            document.getElementById('newAdminPin').value = '';
+            alert("एडमिन PIN सफलतापूर्वक बदल दिया गया है!");
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // Whole-app 6-Language System: Hindi, English, Bengali, Marathi, Tamil, Gujarati
+const langDict = {
+  'मजदूर साथी': { en: 'Mazdoor Saathi', bn: 'মজদুর সাথী', mr: 'मजूर साथी', ta: 'மஸ்தூர் சாத்தி', gu: 'મજૂર સાથી' },
+  'मज़दूर साथी': { en: 'Mazdoor Saathi', bn: 'মজদুর সাথী', mr: 'मजूर साथी', ta: 'மஸ்தூர் சாத்தி', gu: 'મજૂર સાથી' },
+  'हर हाथ को काम': { en: 'Work for every hand', bn: 'প্রতিটি হাতে কাজ', mr: 'प्रत्येक हाताला काम', ta: 'ஒவ்வொரு கைக்கும் வேலை', gu: 'દરેક હાથને કામ' },
+  'रजिस्टर करें': { en: 'Register', bn: 'নিবন্ধন করুন', mr: 'नोंदणी करा', ta: 'பதிவு செய்க', gu: 'નોંધણી કરો' },
+  'लॉगिन करें': { en: 'Login', bn: 'লগইন করুন', mr: 'लॉगिन करा', ta: 'உள்நுழைக', gu: 'લોગિન કરો' },
+  'पंजीकरण करें': { en: 'Register Now', bn: 'এখনই নিবন্ধন করুন', mr: 'आता नोंदणी करा', ta: 'இப்போது பதிவு செய்க', gu: 'હમણાં નોંધણી કરો' },
+  'प्रोफाइल': { en: 'Profile', bn: 'প্রোফাইল', mr: 'प्रोफाइल', ta: 'சுயவிவரம்', gu: 'પ્રોફાઇલ' },
+  'बुकिंग': { en: 'Booking', bn: 'বুকিং', mr: 'बुकिंग', ta: 'முன்பதிவு', gu: 'બુકિંગ' },
+  'लॉगआउट': { en: 'Logout', bn: 'লগআউট', mr: 'लॉगआउट', ta: 'வெளியேறு', gu: 'લોગઆઉટ' },
+  'मदद': { en: 'Help', bn: 'সাহায্য', mr: 'मदत', ta: 'உதவி', gu: 'મદદ' },
+  'ID रिचार्ज': { en: 'ID Recharge', bn: 'আইডি রিচার্জ', mr: 'आयडी रिचार्ज', ta: 'ஐடி ரீசார்ஜ்', gu: 'આઈડી રિચાર્જ' },
+  'मजदूर ढूंढें': { en: 'Find Worker', bn: 'শ্রমিক খুঁজুন', mr: 'कामगार शोधा', ta: 'தொழிலாளியைத் தேடுங்கள்', gu: 'મજૂર શોધો' },
+  'कैटेगरी चुनें': { en: 'Select Category', bn: 'বিভাগ নির্বাচন করুন', mr: 'श्रेणी निवडा', ta: 'வகையைத் தேர்ந்தெடுக்கவும்', gu: 'કેટેગરી પસંદ કરો' },
+  'पिन कोड दर्ज करें': { en: 'Enter Pin Code', bn: 'পিন কোড লিখুন', mr: 'पिन कोड टाका', ta: 'பின் குறியீட்டை உள்ளிடவும்', gu: 'પિન કોડ દાખલ કરો' },
+  'मजदूर सर्च करें': { en: 'Search Worker', bn: 'শ্রমিক অনুসন্ধান করুন', mr: 'कामगार शोधा', ta: 'தொழிலாளியைத் தேடு', gu: 'મજૂર શોધો' },
+  'सभी कैटेगरी': { en: 'All Categories', bn: 'সব বিভাগ', mr: 'सर्व श्रेणी', ta: 'அனைத்து வகைகள்', gu: 'બધી કેટેગરી' },
+  'कॉल करें': { en: 'Call Now', bn: 'কল করুন', mr: 'कॉल करा', ta: 'அழைக்கவும்', gu: 'કોલ કરો' },
+  'बुक करें': { en: 'Book Now', bn: 'বুক করুন', mr: 'बुक करा', ta: 'முன்பதிவு செய்க', gu: 'બુક કરો' },
+  'रिक्वेस्ट भेजी गई': { en: 'Request Sent', bn: 'অনুরোধ পাঠানো হয়েছে', mr: 'विनंती पाठवली', ta: 'கோரிக்கை அனுப்பப்பட்டது', gu: 'વિનંતી મોકલાઈ' },
+  'बुक किया गया': { en: 'Booked', bn: 'বুক করা হয়েছে', mr: 'बुक केले', ta: 'முன்பதிவு செய்யப்பட்டது', gu: 'બુક થઈ ગયું' },
+  'मेरी प्रोफाइल': { en: 'My Profile', bn: 'আমার প্রোফাইল', mr: 'माझी प्रोफाइल', ta: 'என் சுயவிவரம்', gu: 'મારી પ્રોફાઇલ' },
+  'मेरे काम और हाज़िरी': { en: 'My Work & Attendance', bn: 'আমার কাজ ও উপস্থিতি', mr: 'माझे काम आणि हजेरी', ta: 'என் வேலை மற்றும் வருகை', gu: 'મારું કામ અને હાજરી' },
+  'मालिक की बुकिंग रिक्वेस्ट': { en: 'Owner Booking Requests', bn: 'মালিকের বুকিং অনুরোধ', mr: 'मालकाची बुकिंग विनंती', ta: 'உரிமையாளர் முன்பதிவு கோரிக்கைகள்', gu: 'માલિકની બુકિંગ વિનંતી' },
+  'मेरी बुकिंग और हाज़िरी': { en: 'My Bookings & Attendance', bn: 'আমার বুকিং ও উপস্থিতি', mr: 'माझी बुकिंग आणि हजेरी', ta: 'என் முன்பதிவு மற்றும் வருகை', gu: 'મારું બુકિંગ અને હાજરી' },
+  'सक्रिय बुकिंग': { en: 'Active Bookings', bn: 'সক্রিয় বুকিং', mr: 'सक्रिय बुकिंग', ta: 'செயலில் உள்ள முன்பதிவுகள்', gu: 'સક્રિય બુકિંગ' },
+  'हिस्ट्री': { en: 'History', bn: 'ইতিহাস', mr: 'इतिहास', ta: 'வரலாறு', gu: 'ઇતિહાસ' },
+  'रिक्वेस्ट एक्सेप्ट करें': { en: 'Accept Request', bn: 'অনুরোধ গ্রহণ করুন', mr: 'विनंती स्वीकारा', ta: 'கோரிக்கையை ஏற்கவும்', gu: 'વિનંતી સ્વીકારો' },
+  'हाज़िरी लगाएं': { en: 'Mark Attendance', bn: 'উপস্থিতি দিন', mr: 'हजेरी लावा', ta: 'வருகை பதிவு செய்க', gu: 'હાજરી પૂરો' },
+  'हाज़िरी कैलेंडर देखें': { en: 'View Attendance Calendar', bn: 'উপস্থিতি ক্যালেন্ডার দেখুন', mr: 'हजेरी कॅलेंडर पहा', ta: 'வருகை நாட்காட்டியைப் பார்க்கவும்', gu: 'હાજરી કેલેન્ડર જુઓ' },
+  'डिसकनेक्ट करें': { en: 'Disconnect', bn: 'সংযোগ বিচ্ছিন্ন করুন', mr: 'डिस्कनेक्ट करा', ta: 'துண்டிக்கவும்', gu: 'ડિસ્કનેક્ટ કરો' },
+  'हिस्ट्री डिलीट करें': { en: 'Delete History', bn: 'ইতিহাস মুছুন', mr: 'इतिहास हटवा', ta: 'வரலாற்றை நீக்கு', gu: 'ઇતિહાસ કાઢી નાખો' },
+  'एडमिन पैनल': { en: 'Admin Panel', bn: 'অ্যাডমিন প্যানেল', mr: 'अ‍ॅडमिन पॅनेल', ta: 'நிர்வாக குழு', gu: 'એડમિન પેનલ' },
+  'नंबर सेव करें': { en: 'Save Number', bn: 'নম্বর সেভ করুন', mr: 'नंबर सेव्ह करा', ta: 'எண்ணைச் சேமி', gu: 'નંબર સેવ કરો' },
+  'नंबर हटाएं': { en: 'Remove Number', bn: 'নম্বর সরান', mr: 'नंबर हटवा', ta: 'எண்ணை நீக்கு', gu: 'નંબર દૂર કરો' },
+  'सेव करें': { en: 'Save', bn: 'সেভ করুন', mr: 'सेव्ह करा', ta: 'சேமி', gu: 'સેવ કરો' },
+  'नाम': { en: 'Name', bn: 'নাম', mr: 'नाव', ta: 'பெயர்', gu: 'નામ' },
+  'मोबाइल नंबर': { en: 'Mobile Number', bn: 'মোবাইল নম্বর', mr: 'मोबाईल नंबर', ta: 'மொபைல் எண்', gu: 'મોબાઇલ નંબર' },
+  'मोबाइल': { en: 'Mobile', bn: 'মোবাইল', mr: 'मोबाईल', ta: 'மொபைல்', gu: 'મોબાઇલ' },
+  'पता': { en: 'Address', bn: 'ঠিকানা', mr: 'पत्ता', ta: 'முகவரி', gu: 'સરનામું' },
+  'गांव': { en: 'Village', bn: 'গ্রাম', mr: 'गाव', ta: 'கிராமம்', gu: 'ગામ' },
+  'गाँव': { en: 'Village', bn: 'গ্রাম', mr: 'गाव', ta: 'கிராமம்', gu: 'ગામ' },
+  'जिला': { en: 'District', bn: 'জেলা', mr: 'जिल्हा', ta: 'மாவட்டம்', gu: 'જિલ્લો' },
+  'राज्य': { en: 'State', bn: 'রাজ্য', mr: 'राज्य', ta: 'மாநிலம்', gu: 'રાજ્ય' },
+  'काम': { en: 'Work', bn: 'কাজ', mr: 'काम', ta: 'வேலை', gu: 'કામ' },
+  'काम का प्रकार': { en: 'Work Type', bn: 'কাজের ধরন', mr: 'कामाचा प्रकार', ta: 'வேலை வகை', gu: 'કામનો પ્રકાર' },
+  'काम की जानकारी': { en: 'Work Details', bn: 'কাজের বিবরণ', mr: 'कामाची माहिती', ta: 'வேலை விவரங்கள்', gu: 'કામની વિગત' },
+  'अनुभव': { en: 'Experience', bn: 'অভিজ্ঞতা', mr: 'अनुभव', ta: 'அனுபவம்', gu: 'અનુભવ' },
+  'विवरण': { en: 'Details', bn: 'বিবরণ', mr: 'तपशील', ta: 'விவரங்கள்', gu: 'વિગતો' },
+  'फोटो': { en: 'Photo', bn: 'ছবি', mr: 'फोटो', ta: 'புகைப்படம்', gu: 'ફોટો' },
+  'अपलोड करें': { en: 'Upload', bn: 'আপলোড করুন', mr: 'अपलोड करा', ta: 'பதிவேற்று', gu: 'અપલોડ કરો' },
+  'खोजें': { en: 'Search', bn: 'খুঁজুন', mr: 'शोधा', ta: 'தேடு', gu: 'શોધો' },
+  'खोज परिणाम': { en: 'Search Results', bn: 'অনুসন্ধানের ফলাফল', mr: 'शोध परिणाम', ta: 'தேடல் முடிவுகள்', gu: 'શોધ પરિણામો' },
+  'पिन कोड': { en: 'PIN Code', bn: 'পিন কোড', mr: 'पिन कोड', ta: 'பின் குறியீடு', gu: 'પિન કોડ' },
+  'पिन': { en: 'PIN', bn: 'পিন', mr: 'पिन', ta: 'பின்', gu: 'પિન' },
+  'उपलब्ध': { en: 'Available', bn: 'উপলব্ধ', mr: 'उपलब्ध', ta: 'கிடைக்கிறது', gu: 'ઉપલબ્ધ' },
+  'अनुपलब्ध': { en: 'Unavailable', bn: 'অনুপলব্ধ', mr: 'अनुपलब्ध', ta: 'கிடைக்கவில்லை', gu: 'અનુપલબ્ધ' },
+  'काम के लिए उपलब्ध': { en: 'Available for Work', bn: 'কাজের জন্য উপলব্ধ', mr: 'कामासाठी उपलब्ध', ta: 'வேலைக்கு தயாராக உள்ளார்', gu: 'કામ માટે ઉપલબ્ધ' },
+  'बुकिंग रिक्वेस्ट': { en: 'Booking Request', bn: 'বুকিং অনুরোধ', mr: 'बुकिंग विनंती', ta: 'முன்பதிவு கோரிக்கை', gu: 'બુકિંગ વિનંતી' },
+  'स्वीकार करें': { en: 'Accept', bn: 'গ্রহণ করুন', mr: 'स्वीकारा', ta: 'ஏற்கவும்', gu: 'સ્વીકારો' },
+  'अस्वीकार करें': { en: 'Reject', bn: 'প্রত্যাখ্যান করুন', mr: 'नाकारा', ta: 'நிராகரி', gu: 'નકારો' },
+  'रद्द करें': { en: 'Cancel', bn: 'বাতিল করুন', mr: 'रद्द करा', ta: 'ரத்து செய்', gu: 'રદ કરો' },
+  'बंद करें': { en: 'Close', bn: 'বন্ধ করুন', mr: 'बंद करा', ta: 'மூடு', gu: 'બંધ કરો' },
+  'वापस': { en: 'Back', bn: 'পেছনে', mr: 'मागे', ta: 'பின்செல்', gu: 'પાછળ' },
+  'आगे': { en: 'Next', bn: 'পরবর্তী', mr: 'पुढे', ta: 'அடுத்து', gu: 'આગળ' },
+  'संपादित करें': { en: 'Edit', bn: 'সম্পাদনা করুন', mr: 'संपादित करा', ta: 'திருத்து', gu: 'ફેરફાર કરો' },
+  'अपडेट करें': { en: 'Update', bn: 'আপডেট করুন', mr: 'अपडेट करा', ta: 'புதுப்பி', gu: 'અપડેટ કરો' },
+  'हाज़िरी': { en: 'Attendance', bn: 'উপস্থিতি', mr: 'हजेरी', ta: 'வருகை', gu: 'હાજરી' },
+  'आज': { en: 'Today', bn: 'আজ', mr: 'आज', ta: 'இன்று', gu: 'આજે' },
+  'तारीख': { en: 'Date', bn: 'তারিখ', mr: 'तारीख', ta: 'தேதி', gu: 'તારીખ' },
+  'महीना': { en: 'Month', bn: 'মাস', mr: 'महिना', ta: 'மாதம்', gu: 'મહિનો' },
+  'सुरक्षित करें': { en: 'Save', bn: 'সংরক্ষণ করুন', mr: 'जतन करा', ta: 'சேமி', gu: 'સાચવો' },
+  'लोड हो रहा है': { en: 'Loading', bn: 'লোড হচ্ছে', mr: 'लोड होत आहे', ta: 'ஏற்றுகிறது', gu: 'લોડ થઈ રહ્યું છે' },
+  'कृपया प्रतीक्षा करें': { en: 'Please wait', bn: 'অনুগ্রহ করে অপেক্ষা করুন', mr: 'कृपया प्रतीक्षा करा', ta: 'தயவுசெய்து காத்திருக்கவும்', gu: 'કૃપા કરીને રાહ જુઓ' },
+  'कोई मजदूर नहीं मिला': { en: 'No worker found', bn: 'কোনো শ্রমিক পাওয়া যায়নি', mr: 'कोणताही कामगार सापडला नाही', ta: 'தொழிலாளி யாரும் கிடைக்கவில்லை', gu: 'કોઈ મજૂર મળ્યો નથી' },
+  'कोई परिणाम नहीं मिला': { en: 'No results found', bn: 'কোনো ফলাফল পাওয়া যায়নি', mr: 'कोणताही परिणाम सापडला नाही', ta: 'முடிவுகள் எதுவும் இல்லை', gu: 'કોઈ પરિણામ મળ્યું નથી' },
+  'खोज पूरी हुई': { en: 'Search completed', bn: 'অনুসন্ধান সম্পন্ন হয়েছে', mr: 'शोध पूर्ण झाला', ta: 'தேடல் முடிந்தது', gu: 'શોધ પૂર્ણ થઈ' },
+  'सफल': { en: 'Success', bn: 'সফল', mr: 'यशस्वी', ta: 'வெற்றி', gu: 'સફળ' },
+  'त्रुटि': { en: 'Error', bn: 'ত্রুটি', mr: 'त्रुटी', ta: 'பிழை', gu: 'ભૂલ' },
+  'संदेश': { en: 'Message', bn: 'বার্তা', mr: 'संदेश', ta: 'செய்தி', gu: 'સંદેશ' },
+  'सूचना': { en: 'Notice', bn: 'বিজ্ঞপ্তি', mr: 'सूचना', ta: 'அறிவிப்பு', gu: 'સૂચના' },
+  'फोन नंबर': { en: 'Phone Number', bn: 'ফোন নম্বর', mr: 'फोन नंबर', ta: 'தொலைபேசி எண்', gu: 'ફોન નંબર' },
+  'ईमेल': { en: 'Email', bn: 'ইমেল', mr: 'ईमेल', ta: 'மின்னஞ்சல்', gu: 'ઇમેઇલ' },
+  'पासवर्ड': { en: 'Password', bn: 'পাসওয়ার্ড', mr: 'पासवर्ड', ta: 'கடவுச்சொல்', gu: 'પાસવર્ડ' },
+  'पासवर्ड बदलें': { en: 'Change Password', bn: 'পাসওয়ার্ড পরিবর্তন করুন', mr: 'पासवर्ड बदला', ta: 'கடவுச்சொல்லை மாற்று', gu: 'પાસવર્ડ બદલો' },
+  'लिखें': { en: 'Write', bn: 'লিখুন', mr: 'लिहा', ta: 'எழுது', gu: 'લખો' },
+  'भेजें': { en: 'Send', bn: 'পাঠান', mr: 'पाठवा', ta: 'அனுப்பு', gu: 'મોકલો' },
+  'जोड़ें': { en: 'Add', bn: 'যোগ করুন', mr: 'जोडा', ta: 'சேர்', gu: 'ઉમેરો' },
+  'हटाएं': { en: 'Remove', bn: 'সরান', mr: 'काढा', ta: 'நீக்கு', gu: 'દૂર કરો' },
+  'डिलीट करें': { en: 'Delete', bn: 'মুছে ফেলুন', mr: 'डिलीट करा', ta: 'நீக்கு', gu: 'કાઢી નાખો' },
+  'कन्फर्म करें': { en: 'Confirm', bn: 'নিশ্চিত করুন', mr: 'पुष्टी करा', ta: 'உறுதிப்படுத்து', gu: 'ખાતરી કરો' },
+  'कन्फर्म': { en: 'Confirm', bn: 'নিশ্চিত', mr: 'पुष्टी', ta: 'உறுதி', gu: 'ખાતરી' },
+  'मजदूर रजिस्ट्रेशन': { en: 'Worker Registration', bn: 'শ্রমিক নিবন্ধন', mr: 'कामगार नोंदणी', ta: 'தொழிலாளி பதிவு', gu: 'મજૂર નોંધણી' },
+  'मालिक रजिस्ट्रेशन': { en: 'Owner Registration', bn: 'মালিক নিবন্ধন', mr: 'मालक नोंदणी', ta: 'உரிமையாளர் பதிவு', gu: 'માલિક નોંધણી' },
+  'मजदूर लॉगिन': { en: 'Worker Login', bn: 'শ্রমিক লগইন', mr: 'कामगार लॉगिन', ta: 'தொழிலாளி உள்நுழைவு', gu: 'મજૂર લોગિન' },
+  'मालिक लॉगिन': { en: 'Owner Login', bn: 'মালিক লগইন', mr: 'मालक लॉगिन', ta: 'உரிமையாளர் உள்நுழைவு', gu: 'માલિક લોગિન' },
+  'मजदूर खोजने के लिए 6 अंकों का PIN Code डालें।': { en: 'Enter a 6-digit PIN Code to find workers.', bn: 'শ্রমিক খুঁজতে ৬ সংখ্যার পিন কোড লিখুন।', mr: 'कामगार शोधण्यासाठी ६ अंकी पिन कोड टाका.', ta: 'தொழிலாளர்களைக் கண்டறிய 6 இலக்க பின் குறியீட்டை உள்ளிடவும்.', gu: 'મજૂર શોધવા માટે 6 અંકનો પિન કોડ નાખો.' },
+  'काम की श्रेणी चुनना जरूरी नहीं है।': { en: 'Selecting a work category is optional.', bn: 'কাজের বিভাগ নির্বাচন করা বাধ্যতামূলক নয়।', mr: 'कामाची श्रेणी निवडणे आवश्यक नाही.', ta: 'வேலை வகையைத் தேர்ந்தெடுப்பது கட்டாயமில்லை.', gu: 'કામની કેટેગરી પસંદ કરવી જરૂરી નથી.' },
+  '6 अंकों का पिन कोड': { en: '6-digit PIN Code', bn: '৬ সংখ্যার পিন কোড', mr: '६ अंकी पिन कोड', ta: '6 இலக்க பின் குறியீடு', gu: '6 અંકનો પિન કોડ' },
+  'श्रेणी चुनें': { en: 'Select Category', bn: 'বিভাগ নির্বাচন করুন', mr: 'श्रेणी निवडा', ta: 'வகையைத் தேர்ந்தெடுக்கவும்', gu: 'કેટેગરી પસંદ કરો' },
+  'कैटेगरी': { en: 'Category', bn: 'বিভাগ', mr: 'श्रेणी', ta: 'வகை', gu: 'કેટેગરી' },
+  'श्रेणी': { en: 'Category', bn: 'বিভাগ', mr: 'श्रेणी', ta: 'வகை', gu: 'કેટેગરી' },
+  'सभी श्रेणियां': { en: 'All Categories', bn: 'সব বিভাগ', mr: 'सर्व श्रेणी', ta: 'அனைத்து வகைகள்', gu: 'બધી કેટેગરી' },
+  'मजदूर खोजें': { en: 'Search Workers', bn: 'শ্রমিক খুঁজুন', mr: 'कामगार शोधा', ta: 'தொழிலாளர்களைத் தேடு', gu: 'મજૂર શોધો' },
+  'मुख्य काम': { en: 'Main Work', bn: 'প্রধান কাজ', mr: 'मुख्य काम', ta: 'முக்கிய வேலை', gu: 'મુખ્ય કામ' },
+  'दिहाड़ी': { en: 'Daily Wage', bn: 'দৈনিক মজুরি', mr: 'रोजंदारी', ta: 'தினக்கூலி', gu: 'દૈનિક મજૂરી' },
+  'शहर': { en: 'City', bn: 'শহর', mr: 'शहर', ta: 'நகரம்', gu: 'શહેર' },
+  'नई कैटेगरी का नाम': { en: 'New category name', bn: 'নতুন বিভাগের নাম', mr: 'नवीन श्रेणीचे नाव', ta: 'புதிய வகையின் பெயர்', gu: 'નવી કેટેગરીનું નામ' },
+  'कैटेगरी कंट्रोल': { en: 'Category Control', bn: 'বিভাগ নিয়ন্ত্রণ', mr: 'श्रेणी नियंत्रण', ta: 'வகை கட்டுப்பாடு', gu: 'કેટેગરી કંટ્રોલ' },
+  'राजमिस्त्री': { en: 'Mason', bn: 'রাজমিস্ত্রি', mr: 'गवंडी', ta: 'கொத்தனார்', gu: 'કડિયો' },
+  'मजदूर': { en: 'Labourer', bn: 'শ্রমিক', mr: 'मजूर', ta: 'தொழிலாளி', gu: 'મજૂર' },
+  'हेल्पर': { en: 'Helper', bn: 'হেল্পার', mr: 'मदतनीस', ta: 'உதவியாளர்', gu: 'હેલ્પર' },
+  'प्लंबर': { en: 'Plumber', bn: 'প্লাম্বার', mr: 'प्लंबर', ta: 'பிளம்பர்', gu: 'પ્લમ્બર' },
+  'इलेक्ट्रीशियन': { en: 'Electrician', bn: 'ইলেকট্রিশিয়ান', mr: 'इलेक्ट्रिशियन', ta: 'எலக்ட்ரீஷியன்', gu: 'ઇલેક્ટ્રિશિયન' },
+  'पेंटर': { en: 'Painter', bn: 'পেইন্টার', mr: 'पेंटर', ta: 'பெயிண்டர்', gu: 'પેઇન્ટર' },
+  'बढ़ई': { en: 'Carpenter', bn: 'কাঠমিস্ত্রি', mr: 'सुतार', ta: 'தச்சர்', gu: 'સુથાર' },
+  'कारपेंटर': { en: 'Carpenter', bn: 'কার্পেন্টার', mr: 'कारपेंटर', ta: 'தச்சர்', gu: 'કાર્પેન્ટર' },
+  'वेल्डर': { en: 'Welder', bn: 'ওয়েল্ডার', mr: 'वेल्डर', ta: 'வெல்டர்', gu: 'વેલ્ડર' },
+  'ड्राइवर': { en: 'Driver', bn: 'ড্রাইভার', mr: 'ड्रायव्हर', ta: 'ஓட்டுநர்', gu: 'ડ્રાઇવર' },
+  'टाइल्स मिस्त्री': { en: 'Tiles Mason', bn: 'টাইলস মিস্ত্রি', mr: 'टाईल्स मिस्त्री', ta: 'டைல்ஸ் மேசன்', gu: 'ટાઇલ્સ મિસ્ત્રી' },
+  'सफाईकर्मी': { en: 'Cleaner', bn: 'সাফাইকর্মী', mr: 'सफाई कामगार', ta: 'துப்புரவு பணியாளர்', gu: 'સફાઈ કામદાર' },
+  'माली': { en: 'Gardener', bn: 'মালি', mr: 'माळी', ta: 'தோட்டக்காரர்', gu: 'માળી' },
+  'सुरक्षा गार्ड': { en: 'Security Guard', bn: 'সিকিউরিটি গার্ড', mr: 'सुरक्षा रक्षक', ta: 'காவலாளி', gu: 'સિક્યુરિટી ગાર્ડ' }
+};
+
+function getTranslatedStr(hiText, lang) {
+  if (!hiText) return hiText;
+  if (lang === 'hi') return hiText;
+  if (langDict[hiText] && langDict[hiText][lang]) return langDict[hiText][lang];
+  if (lang === 'en' && typeof categoryEnglishMap !== 'undefined' && categoryEnglishMap[hiText]) return categoryEnglishMap[hiText];
+  const match = hiText.match(/^([^\w\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF\u0A80-\u0AFF]+)\s*(.+)$/);
+  if (match) {
+    const prefix = match[1];
+    const core = match[2].trim();
+    if (langDict[core] && langDict[core][lang]) return prefix + ' ' + langDict[core][lang];
+    if (lang === 'en' && typeof categoryEnglishMap !== 'undefined' && categoryEnglishMap[core]) return prefix + ' ' + categoryEnglishMap[core];
+  }
+  return hiText;
+}
+
+function translateVisibleText(lang, refreshCategories = true) {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!node.parentElement || ['SCRIPT', 'STYLE'].includes(node.parentElement.tagName)) continue;
+    if (node.parentElement.closest('#adminModal') || node.parentElement.closest('#langModal')) continue;
+    const raw = node.nodeValue;
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+    if (!node._origHi) {
+      const coreMatch = trimmed.match(/^([^\w\u0900-\u097F\u0980-\u09FF\u0B80-\u0BFF\u0A80-\u0AFF]+)\s*(.+)$/);
+      const coreText = coreMatch ? coreMatch[2].trim() : trimmed;
+      if (langDict[trimmed] || langDict[coreText] || (typeof categoryEnglishMap !== 'undefined' && (categoryEnglishMap[trimmed] || categoryEnglishMap[coreText]))) {
+        node._origHi = trimmed;
+      }
+    }
+    if (node._origHi) {
+      const target = getTranslatedStr(node._origHi, lang);
+      node.nodeValue = raw.replace(trimmed, target);
+    }
+  }
+  document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+    if (el.closest('#adminModal')) return;
+    if (!el.dataset.origPlaceholder) {
+      el.dataset.origPlaceholder = el.getAttribute('placeholder') || '';
+    }
+    const orig = el.dataset.origPlaceholder;
+    if (orig) el.setAttribute('placeholder', getTranslatedStr(orig, lang));
+  });
+  if (refreshCategories && typeof populateCategoryDropdowns === 'function') populateCategoryDropdowns();
+}
+
+
+function setAppLanguage(lang) {
+  currentLanguage = lang;
+  isEnglish = (lang === 'en');
+  localStorage.setItem('ms_v4_lang', lang);
+  translateVisibleText(lang);
+  const shortLabels = { hi: '🌐 हिंदी', en: '🌐 EN', bn: '🌐 বাংলা', mr: '🌐 मराठी', ta: '🌐 தமிழ்', gu: '🌐 ગુજરાતી' };
+  const label = shortLabels[lang] || '🌐 भाषा';
+  const btn = document.getElementById('langToggleBtn');
+  if (btn) btn.innerHTML = label;
+  const bottomLang = document.getElementById('bottomLangBtn');
+  if (bottomLang) bottomLang.innerHTML = label;
+  ['hi', 'en', 'bn', 'mr', 'ta', 'gu'].forEach(code => {
+    const opt = document.getElementById('lopt-' + code);
+    if (opt) {
+      if (code === lang) {
+        opt.style.border = '2px solid #0f766e';
+        opt.style.background = '#f0fdfa';
+        opt.style.color = '#0f766e';
+      } else {
+        opt.style.border = '1px solid #cbd5e1';
+        opt.style.background = '#ffffff';
+        opt.style.color = '#1e293b';
+      }
+    }
+  });
+}
+
+function toggleLanguage(e) {
+  if (e) e.stopPropagation();
+  const modal = document.getElementById('langModal');
+  if (modal) modal.classList.remove('hidden');
+}
+
+function selectAppLang(lang) {
+  setAppLanguage(lang);
+  closeModal('langModal');
+}
+
+
+   // --- मज़दूर साथी असली Razorpay पेमेंट सिस्टम (100% Admin Controlled) ---
+const RAZORPAY_LIVE_KEY = "YOUR_RAZORPAY_KEY_HERE"; // अप्रूवल मिलने पर यहाँ अपनी Live Key डालें
+
+// 1. रजिस्ट्रेशन फॉर्म के बाद पेमेंट शुरू करना
+function startRazorpayRegistration() {
+  if (!pendingWorkerUser) return;
+  const cfg = safeGet('ms_v4_payment', { enabled: 'off', amount: '365' });
+  const amountRupees = Number(cfg.amount || 365);
+
+  launchRazorpayCheckout({
+    amount: amountRupees,
+    name: pendingWorkerUser.name,
+    phone: pendingWorkerUser.phone,
+    description: "New Worker Registration (365 Days)",
+    onSuccess: async function(paymentId) {
+      const userToSave = pendingWorkerUser;
+      userToSave.lastPaymentId = paymentId;
+      pendingWorkerUser = null;
+      closeModal('regPaymentModal');
+      await completeRegistrationSave(userToSave);
+    }
+  });
+}
+
+// 2. होमपेज के '💳 ID रिचार्ज' (bottomPayBtn) बटन को जोड़ना
+document.addEventListener("DOMContentLoaded", function() {
+  const existingPayBtn = document.getElementById("bottomPayBtn");
+  if (existingPayBtn) {
+    existingPayBtn.onclick = function(e) {
+      if (e) e.preventDefault();
+      openAdminControlledRecharge();
+    };
+  }
+});
+
+function openAdminControlledRecharge() {
+  if (!currentUser) {
+    alert("कृपया ID रिचार्ज करने के लिए पहले अपने मोबाइल नंबर से लॉगिन करें।");
+    return;
+  }
+
+    if (currentUser.role !== 'worker') {
+    alert("⚠️ यह सुविधा आपके लिए नहीं है, यह केवल पंजीकृत मज़दूरों (Workers) के लिए है।");
+    return;
+  }
+
+  const cfg = safeGet('ms_v4_payment', { enabled: 'off', amount: '365' });
+  const isPayOn = (cfg.enabled === 'on' || cfg.enabled === true);
+  const amountRupees = Number(cfg.amount || 365);
+
+  // यदि एडमिन पैनल से पेमेंट 'OFF' (Free) रखा गया है
+  if (!isPayOn) {
+    if (confirm("🎉 अभी एडमिन ऑफर के तहत 365 दिनों का ID रिचार्ज निःशुल्क (₹0) है।\n\nक्या आप अपनी ID अभी 365 दिनों के लिए सक्रिय करना चाहते हैं?")) {
+      renewWorker365Days("ADMIN_FREE_MODE");
+    }
+    return;
+  }
+
+  // यदि एडमिन पैनल से पेमेंट 'ON' (Paid) चालू किया गया है
+  launchRazorpayCheckout({
+    amount: amountRupees,
+    name: currentUser.name,
+    phone: currentUser.phone,
+    description: "Worker ID Renewal (365 Days)",
+    onSuccess: function(paymentId) {
+      renewWorker365Days(paymentId);
+    }
+  });
+}
+
+// 3. मुख्य Razorpay पेमेंट विंडो खोलने वाला इंजन
+function launchRazorpayCheckout({ amount, name, phone, description, onSuccess }) {
+  if (RAZORPAY_LIVE_KEY === "YOUR_RAZORPAY_KEY_HERE" || !window.Razorpay) {
+    alert("ऑनलाइन पेमेंट गेटवे (₹" + amount + " / 365 दिन) जल्द ही सक्रिय होगा। सहायता के लिए संपर्क करें: +91-8009611866");
+    return;
+  }
+
+  const options = {
+    key: RAZORPAY_LIVE_KEY,
+    amount: Math.round(amount * 100), // रुपये को पैसे में बदलना
+    currency: "INR",
+    name: "Mazdoor Saathi (मज़दूर साथी)",
+    description: description,
+    prefill: {
+      name: name || "",
+      contact: phone || "",
+      email: "mazdoorsaathi@gmail.com"
+    },
+    theme: { color: "#1e3a8a" },
+    handler: function(response) {
+      if (response && response.razorpay_payment_id) {
+        onSuccess(response.razorpay_payment_id);
+      }
+    }
+  };
+
+  const rzp = new window.Razorpay(options);
+  rzp.open();
+}
+
+// 4. पेमेंट सफल होने पर 365 दिन वैधता बढ़ाने वाला फंक्शन
+function renewWorker365Days(paymentId) {
+  users = normalizeUsers(safeGet('ms_v4_users', users));
+  const idx = users.findIndex(u => u.phone === currentUser.phone);
+  if (idx >= 0) {
+    const nowMs = Date.now();
+    const currentEnd = Number(users[idx].validityEnd || 0);
+    const baseTime = currentEnd > nowMs ? currentEnd : nowMs;
+    const newEnd = baseTime + (365 * 24 * 60 * 60 * 1000);
+
+    users[idx].validityStart = nowMs;
+    users[idx].validityDays = 365;
+    users[idx].validityEnd = newEnd;
+    users[idx].unavailable = false;
+    users[idx].lastPaymentId = paymentId;
+
+    currentUser = users[idx];
+    safeSet('ms_v4_users', users);
+    safeSet('ms_v4_current_user', currentUser);
+    if (typeof renderWorkerHomeCard === "function") renderWorkerHomeCard();
+    alert("✅ बधाई हो! आपकी मज़दूर साथी ID अगले 365 दिनों के लिए सफलतापूर्वक सक्रिय हो गई है।");
+  }
+}
+  
+    </script>
+    <style>
+  .ms-footer {
+    background: #ffffff;
+    padding: 18px 10px 75px 10px;
+    text-align: center;
+    border-top: 1px solid #e5e7eb;
+    margin-top: 25px;
+    font-size: 13px;
+  }
+  .ms-footer a {
+    color: #1e3a8a;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 4px 8px;
+    display: inline-block;
+  }
+</style>
+
+<div class="ms-footer">
+  <a href="about.html">About Us (हमारे बारे में)</a> |
+  <a href="contact.html">Contact Us (संपर्क करें)</a> |
+  <a href="terms.html">Terms &amp; Conditions (नियम एवं शर्तें)</a> |
+  <a href="privacy.html">Privacy Policy (गोपनीयता नीति)</a> |
+  <a href="refund.html">Refund Policy (रिफंड नीति)</a>
+  <p style="color:#6b7280; font-size:11px; margin-top:10px;">
+    &copy; 2026 Mazdoor Saathi (मज़दूर साथी). All Rights Reserved.
+  </p>
+</div>
+
+</body>
+</html>
