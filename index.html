@@ -2714,11 +2714,12 @@ function openAdminControlledRecharge() {
                     currency: "INR",
                     name: "Mazdoor Saathi (मज़दूर साथी)",
                     description: description,
-                    prefill: {
-                        name: name || "",
-                        contact: phone || "",
+                            prefill: {
+                        name: name || "Mazdoor User",
+                        contact: (phone || "").replace(/\D/g, '').slice(-10) || "9999999999",
                         email: "mazdoorsaathi@gmail.com"
                     },
+
                     theme: { color: "#1e3a8a" },
                     handler: function(response) {
                         if (response && response.razorpay_payment_id) {
