@@ -887,27 +887,13 @@ onclick="handleHeaderTap(event)">
                         <input type="number" id="adminPayAmount" class="form-control" placeholder="जैसे: 50">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">UPI ID दर्ज करें</label>
-                        <input type="text" id="adminUpiInput" class="form-control" placeholder="जैसे: mazdoorsaathi@upi">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">पेमेंट QR Code अपलोड करें</label>
-                        <div class="photo-btns">
-                            <label class="cam-btn">
-                                📷 कैमरे से QR फोटो लें
-                                <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="uploadAdminQR(event)">
-                            </label>
-                            <label class="gal-btn">
-                                🖼️ गैलरी से QR चुनें
-                                <input type="file" accept="image/*" style="display:none;" onchange="uploadAdminQR(event)">
-                            </label>
-                        </div>
-                    </div>
-                    <div id="adminQrPreview" style="text-align: center; margin: 10px 0;"></div>
-                    <button type="button" class="primary-btn" onclick="savePaymentSettings()">पेमेंट सेटिंग सेव करें</button>
-                </div>
-
-                <!-- Tab 4: Change Admin PIN -->
+        <label class="form-label">Razorpay Live Key ID</label>
+        <input type="text" id="adminRazorpayKeyInput" class="form-control" placeholder="rzp_live_xxxxxxxxxxxxxx">
+        <p style="font-size:11px; color:#64748b; margin-top:4px;">सुरक्षा के लिए केवल Live Key ID डालें (Key Secret नहीं)।</p>
+    </div>
+    <button type="button" class="primary-btn" onclick="savePaymentSettings()">पेमेंट सेटिंग सेव करें</button>
+</div>
+          <!-- Tab 4: Change Admin PIN -->
                 <div id="apanel-pin" class="hidden">
                     <div class="form-group">
                         <label class="form-label">नया एडमिन PIN लिखें</label>
@@ -2389,62 +2375,28 @@ workersList.map(w => { const v = typeof workerValidityInfo === 'function' ? work
             populateCategoryDropdowns();
             renderAdminCategories();
         }
-                // Admin Tab 3: Payment QR & UPI
+        // Admin Tab 3: Razorpay Payment Control
         function renderAdminPayment() {
-            paymentConfig = safeGet('ms_v4_payment', { enabled: 'off', amount: '50', upi: '', qr: '' });
+            paymentConfig = safeGet('ms_v4_payment', { enabled: 'off', amount: '50', rzpKey: '' });
             const enSel = document.getElementById('adminPayEnabled');
-            const amtInp = document.getElementById('adminPayAmount');
-            const upiInp = document.getElementById('adminUpiInput');
+            const amtInp = document.getElementById('adminPayAmountInput');
+            const keyInp = document.getElementById('adminRazorpayKeyInput');
             if (enSel) enSel.value = paymentConfig.enabled || 'off';
             if (amtInp) amtInp.value = paymentConfig.amount || '50';
-            if (upiInp) upiInp.value = paymentConfig.upi || '';
-            showQrPreview();
-        }
-
-        function showQrPreview() {
-            const preview = document.getElementById('adminQrPreview');
-            if (!preview) return;
-            if (paymentConfig.qr) {
-                preview.innerHTML = `<img src="${paymentConfig.qr}" style="max-width:160px; border:2px solid #0f766e; border-radius:8px; padding:4px; background:#fff;">`;
-            } else {
-                preview.innerHTML = `<p style="font-size:12px; color:#64748b;">कोई QR कोड अपलोड नहीं है</p>`;
-            }
-        }
-
-        function uploadAdminQR(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    const maxSize = 400;
-                    let w = img.width, h = img.height;
-                    if (w > h && w > maxSize) { h *= maxSize / w; w = maxSize; }
-                    else if (h > maxSize) { w *= maxSize / h; h = maxSize; }
-                    canvas.width = w;
-                    canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    paymentConfig.qr = canvas.toDataURL('image/jpeg', 0.8);
-                    showQrPreview();
-                    event.target.value = '';
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
+            if (keyInp) keyInp.value = paymentConfig.rzpKey || '';
         }
 
         function savePaymentSettings() {
             paymentConfig.enabled = document.getElementById('adminPayEnabled').value;
-            paymentConfig.amount = cleanDigits(document.getElementById('adminPayAmount').value) || '50';
-            paymentConfig.upi = cleanText(document.getElementById('adminUpiInput').value);
+            paymentConfig.amount = cleanDigits(document.getElementById('adminPayAmountInput').value) || '50';
+            paymentConfig.rzpKey = (document.getElementById('adminRazorpayKeyInput').value || '').trim();
+            paymentConfig.qr = '';
+            paymentConfig.upi = '';
             safeSet('ms_v4_payment', paymentConfig);
-            alert("पेमेंट सेटिंग और QR कोड सेव हो गया!");
+            alert("Razorpay पेमेंट सेटिंग सेव हो गई है!");
         }
 
-        function renderRegPaymentBox() {}
-
+        function renderRegPaymentBox() {}  
         // Admin Tab 4: Change PIN
         function changeAdminPin() {
             const newPin = cleanDigits(document.getElementById('newAdminPin').value);
@@ -2745,35 +2697,50 @@ function openAdminControlledRecharge() {
   });
 }
 
-// 3. मुख्य Razorpay पेमेंट विंडो खोलने वाला इंजन
-function launchRazorpayCheckout({ amount, name, phone, description, onSuccess }) {
-  if (RAZORPAY_LIVE_KEY === "YOUR_RAZORPAY_KEY_HERE" || !window.Razorpay) {
-    alert("ऑनलाइन पेमेंट गेटवे (₹" + amount + " / 365 दिन) जल्द ही सक्रिय होगा। सहायता के लिए संपर्क करें: +91-8009611866");
-    return;
-  }
+        // 3. मुख्य Razorpay पेमेंट विंडो खोलने वाला इंजन
+        function launchRazorpayCheckout({ amount, name, phone, description, onSuccess }) {
+            const cfg = safeGet('ms_v4_payment', {});
+            const activeKey = (cfg.rzpKey || "").trim() || (RAZORPAY_LIVE_KEY !== "YOUR_RAZORPAY_LIVE_KEY_HERE" ? RAZORPAY_LIVE_KEY : "");
 
-  const options = {
-    key: RAZORPAY_LIVE_KEY,
-    amount: Math.round(amount * 100), // रुपये को पैसे में बदलना
-    currency: "INR",
-    name: "Mazdoor Saathi (मज़दूर साथी)",
-    description: description,
-    prefill: {
-      name: name || "",
-      contact: phone || "",
-      email: "mazdoorsaathi@gmail.com"
-    },
-    theme: { color: "#1e3a8a" },
-    handler: function(response) {
-      if (response && response.razorpay_payment_id) {
-        onSuccess(response.razorpay_payment_id);
-      }
-    }
-  };
+            if (!activeKey || !activeKey.startsWith("rzp_")) {
+                alert("ऑनलाइन पेमेंट गेटवे (₹" + amount + ") अभी सेट नहीं है। एडमिन पैनल में Razorpay Live Key ID सेव करें।");
+                return;
+            }
 
-  const rzp = new window.Razorpay(options);
-  rzp.open();
-}
+            const openRzpWindow = () => {
+                const options = {
+                    key: activeKey,
+                    amount: Math.round(amount * 100),
+                    currency: "INR",
+                    name: "Mazdoor Saathi (मज़दूर साथी)",
+                    description: description,
+                    prefill: {
+                        name: name || "",
+                        contact: phone || "",
+                        email: "mazdoorsaathi@gmail.com"
+                    },
+                    theme: { color: "#1e3a8a" },
+                    handler: function(response) {
+                        if (response && response.razorpay_payment_id) {
+                            onSuccess(response.razorpay_payment_id);
+                        }
+                    }
+                };
+                const rzp = new window.Razorpay(options);
+                rzp.open();
+            };
+
+            if (window.Razorpay) {
+                openRzpWindow();
+            } else {
+                const script = document.createElement('script');
+              script.src = "https://" + "checkout." + "razorpay" + ".com/v1/checkout.js";
+
+                script.onload = openRzpWindow;
+                script.onerror = () => alert("Razorpay लोड नहीं हो पाया, कृपया इंटरनेट चेक करें।");
+                document.body.appendChild(script);
+            }
+        }
 
 // 4. पेमेंट सफल होने पर 365 दिन वैधता बढ़ाने वाला फंक्शन
 function renewWorker365Days(paymentId) {
