@@ -2379,7 +2379,7 @@ workersList.map(w => { const v = typeof workerValidityInfo === 'function' ? work
         function renderAdminPayment() {
             paymentConfig = safeGet('ms_v4_payment', { enabled: 'off', amount: '50', rzpKey: '' });
             const enSel = document.getElementById('adminPayEnabled');
-            const amtInp = document.getElementById('adminPayAmountInput');
+            const amtInp = document.getElementById('adminPayAmount');
             const keyInp = document.getElementById('adminRazorpayKeyInput');
             if (enSel) enSel.value = paymentConfig.enabled || 'off';
             if (amtInp) amtInp.value = paymentConfig.amount || '50';
@@ -2388,7 +2388,7 @@ workersList.map(w => { const v = typeof workerValidityInfo === 'function' ? work
 
         function savePaymentSettings() {
             paymentConfig.enabled = document.getElementById('adminPayEnabled').value;
-            paymentConfig.amount = cleanDigits(document.getElementById('adminPayAmountInput').value) || '50';
+            paymentConfig.amount = cleanDigits(document.getElementById('adminPayAmount').value) || '50';
             paymentConfig.rzpKey = (document.getElementById('adminRazorpayKeyInput').value || '').trim();
             paymentConfig.qr = '';
             paymentConfig.upi = '';
